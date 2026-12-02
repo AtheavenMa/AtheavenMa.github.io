@@ -1,5 +1,5 @@
 // Generated from CV.pdf by bin/sync_cv.py.
-const cvUrl = "/CV.pdf?v=ddeddd446c2b";
+const cvUrl = "/CV.pdf?v=5b16b3f6635c";
 const education = [
   {
     "title": "University of Wisconsin–Madison",
@@ -83,16 +83,16 @@ const researchExperience = [
     "category": "mechanistic-interpretability-and-faithful-representations",
     "items": [
       {
-        "title": "Representation Redistribution in Sparse Autoencoders",
+        "title": "Behavioral Compositionality of Sparse Autoencoder Representations",
         "aside": "ICLR 2027 Submission",
         "lines": [
           {
-            "text": "Ziye Mei, Haotian Ma",
+            "text": "Haotian Ma, Ziye Mei, Frederic Sala",
             "em": true
           }
         ],
         "points": [
-          "Revealed semantic redistribution among SAE feature concepts across contextual variations, and localized AI safety risk features without training a safety probe."
+          "Quantified how SAE features interact to shape LLM behavior, enabling more faithful explanations and better feature selection for model steering."
         ]
       },
       {
@@ -124,20 +124,20 @@ const researchExperience = [
     ]
   },
   {
-    "title": "Trustworthy AI and LLM Reasoning",
-    "category": "trustworthy-ai-and-llm-reasoning",
+    "title": "Reliable AI and LLM Reasoning",
+    "category": "reliable-ai-and-llm-reasoning",
     "items": [
       {
-        "title": "Behavioral Compositionality of Sparse Autoencoder Representations",
-        "aside": "ICLR 2027 Submission",
+        "title": "Compositional Gender Associations in Language Models",
+        "aside": "AAAI 2027",
         "lines": [
           {
-            "text": "Haotian Ma, Ziye Mei, Frederic Sala",
+            "text": "Haotian Ma",
             "em": true
           }
         ],
         "points": [
-          "Quantified how SAE features interact to shape LLM behavior, enabling more faithful explanations and better feature selection for model steering."
+          "Revealed how contextual interactions shape implicit gender bias in language models, demonstrating the limitations of auditing semantic cues in isolation."
         ]
       },
       {
@@ -206,16 +206,16 @@ const publications = [
     "paper": "https://www.researchgate.net/publication/410657317_Spatial_phenotyping_linking_single_cell_genomics_to_disease_pathology_through_joint_deep_representation_learning_phenoSPA_phenotypic_SPatial_Association_of_single_cells_Data"
   },
   {
-    "title": "Representation Redistribution in Sparse Autoencoders",
-    "authors": "Ziye Mei, Haotian Ma",
+    "title": "Behavioral Compositionality of Sparse Autoencoder Representations",
+    "authors": "Haotian Ma, Ziye Mei, Frederic Sala",
     "venueFull": "ICLR 2027 Submission",
     "category": "mechanistic-interpretability-and-faithful-representations",
     "year": 2027,
     "badge": "submitted",
     "venueBadge": "ICLR 2027 Submission",
-    "description": "Revealed semantic redistribution among SAE feature concepts across contextual variations, and localized AI safety risk features without training a safety probe.",
-    "paper": "https://arxiv.org/abs/2610.21240",
-    "code": "https://github.com/OpenSAE/Redistribution-Sensitivity-Score"
+    "description": "Quantified how SAE features interact to shape LLM behavior, enabling more faithful explanations and better feature selection for model steering.",
+    "paper": "https://arxiv.org/abs/2610.21261",
+    "code": "https://github.com/OpenSAE/SAE-Behavioral-Compositionality"
   },
   {
     "title": "Quantification and Analysis of Layer-wise and Pixel-wise Information Discarding",
@@ -241,22 +241,20 @@ const publications = [
     "paper": "https://openaccess.thecvf.com/content_CVPR_2019/html/Zhang_Interpreting_CNNs_via_Decision_Trees_CVPR_2019_paper.html"
   },
   {
-    "title": "Behavioral Compositionality of Sparse Autoencoder Representations",
-    "authors": "Haotian Ma, Ziye Mei, Frederic Sala",
-    "venueFull": "ICLR 2027 Submission",
-    "category": "trustworthy-ai-and-llm-reasoning",
+    "title": "Compositional Gender Associations in Language Models",
+    "authors": "Haotian Ma",
+    "venueFull": "AAAI 2027",
+    "category": "reliable-ai-and-llm-reasoning",
     "year": 2027,
-    "badge": "submitted",
-    "venueBadge": "ICLR 2027 Submission",
-    "description": "Quantified how SAE features interact to shape LLM behavior, enabling more faithful explanations and better feature selection for model steering.",
-    "paper": "https://arxiv.org/abs/2610.21261",
-    "code": "https://github.com/OpenSAE/SAE-Behavioral-Compositionality"
+    "badge": "aaai",
+    "venueBadge": "AAAI 2027",
+    "description": "Revealed how contextual interactions shape implicit gender bias in language models, demonstrating the limitations of auditing semantic cues in isolation."
   },
   {
     "title": "SymSelect: Recovering Symmetry Alignment When Validity Depends on the Sample",
     "authors": "Haotian Ma, Ruqi Yang",
     "venueFull": "ICLR 2027 Submission",
-    "category": "trustworthy-ai-and-llm-reasoning",
+    "category": "reliable-ai-and-llm-reasoning",
     "year": 2027,
     "badge": "submitted",
     "venueBadge": "ICLR 2027 Submission",
@@ -267,7 +265,7 @@ const publications = [
     "title": "Interpretable Complex-Valued Neural Networks for Privacy Protection",
     "authors": "Liyao Xiang, Hao Zhang, Haotian Ma, Yifan Zhang, Jie Ren, Quanshi Zhang",
     "venueFull": "ICLR 2020",
-    "category": "trustworthy-ai-and-llm-reasoning",
+    "category": "reliable-ai-and-llm-reasoning",
     "year": 2020,
     "badge": "iclr",
     "venueBadge": "ICLR 2020",

@@ -46,6 +46,7 @@ def annotated_links(reader):
     paper_links, project_links = [], {}
     for page in reader.pages:
         links = []
+        page_paper_links = []
         for ref in page.get("/Annots", []):
             entry = ref.get_object()
             url = str((entry.get("/A") or {}).get("/URI", ""))
@@ -63,12 +64,15 @@ def annotated_links(reader):
                 if left - 0.5 <= x < right and bottom <= y < top:
                     match = LABELS.fullmatch(label)
                     if match:
-                        paper_links.append((match[1], url))
+                        page_paper_links.append((x, y, match[1], url))
                     else:
                         project_links[label] = url
                     break
 
         page.extract_text(visitor_text=visit)
+        # PDF content can be edited out of visual order. Read the labels by row, then column.
+        page_paper_links.sort(key=lambda link: (-round(link[1], 1), link[0]))
+        paper_links.extend((label, url) for _, _, label, url in page_paper_links)
     return iter(paper_links), project_links
 
 
