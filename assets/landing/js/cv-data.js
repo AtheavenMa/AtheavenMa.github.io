@@ -1,5 +1,5 @@
 // Generated from CV.pdf by bin/sync_cv.py.
-const cvUrl = "/CV.pdf?v=5b16b3f6635c";
+const cvUrl = "/CV.pdf?v=b566daaae669";
 const education = [
   {
     "title": "University of Wisconsin–Madison",
@@ -84,7 +84,7 @@ const researchExperience = [
     "items": [
       {
         "title": "Behavioral Compositionality of Sparse Autoencoder Representations",
-        "aside": "ICLR 2027 Submission",
+        "aside": "ICLR 2027 · Decision Pending",
         "lines": [
           {
             "text": "Haotian Ma, Ziye Mei, Frederic Sala",
@@ -128,6 +128,19 @@ const researchExperience = [
     "category": "reliable-ai-and-llm-reasoning",
     "items": [
       {
+        "title": "SymSelect: Recovering Symmetry Alignment When Validity Depends on the Sample",
+        "aside": "ICLR 2027 · Decision Pending",
+        "lines": [
+          {
+            "text": "Haotian Ma, Ruqi Yang",
+            "em": true
+          }
+        ],
+        "points": [
+          "Built reliable representation alignment by selecting symmetrical pairs, derived conditions for beneficial alignment updates and recovered 77–92% of supervised gains."
+        ]
+      },
+      {
         "title": "Compositional Gender Associations in Language Models",
         "aside": "AAAI 2027",
         "lines": [
@@ -138,19 +151,6 @@ const researchExperience = [
         ],
         "points": [
           "Revealed how contextual interactions shape implicit gender bias in language models, demonstrating the limitations of auditing semantic cues in isolation."
-        ]
-      },
-      {
-        "title": "SymSelect: Recovering Symmetry Alignment When Validity Depends on the Sample",
-        "aside": "ICLR 2027 Submission",
-        "lines": [
-          {
-            "text": "Haotian Ma, Ruqi Yang",
-            "em": true
-          }
-        ],
-        "points": [
-          "Built reliable representation alignment by selecting symmetrical pairs, derived conditions for beneficial alignment updates and recovered 77–92% of supervised gains."
         ]
       },
       {
@@ -208,11 +208,11 @@ const publications = [
   {
     "title": "Behavioral Compositionality of Sparse Autoencoder Representations",
     "authors": "Haotian Ma, Ziye Mei, Frederic Sala",
-    "venueFull": "ICLR 2027 Submission",
+    "venueFull": "ICLR 2027 · Decision Pending",
     "category": "mechanistic-interpretability-and-faithful-representations",
     "year": 2027,
     "badge": "submitted",
-    "venueBadge": "ICLR 2027 Submission",
+    "venueBadge": "ICLR 2027 · Decision Pending",
     "description": "Quantified how SAE features interact to shape LLM behavior, enabling more faithful explanations and better feature selection for model steering.",
     "paper": "https://arxiv.org/abs/2610.21261",
     "code": "https://github.com/OpenSAE/SAE-Behavioral-Compositionality"
@@ -241,6 +241,17 @@ const publications = [
     "paper": "https://openaccess.thecvf.com/content_CVPR_2019/html/Zhang_Interpreting_CNNs_via_Decision_Trees_CVPR_2019_paper.html"
   },
   {
+    "title": "SymSelect: Recovering Symmetry Alignment When Validity Depends on the Sample",
+    "authors": "Haotian Ma, Ruqi Yang",
+    "venueFull": "ICLR 2027 · Decision Pending",
+    "category": "reliable-ai-and-llm-reasoning",
+    "year": 2027,
+    "badge": "submitted",
+    "venueBadge": "ICLR 2027 · Decision Pending",
+    "description": "Built reliable representation alignment by selecting symmetrical pairs, derived conditions for beneficial alignment updates and recovered 77–92% of supervised gains.",
+    "code": "https://github.com/AtheavenMa/SymSelect"
+  },
+  {
     "title": "Compositional Gender Associations in Language Models",
     "authors": "Haotian Ma",
     "venueFull": "AAAI 2027",
@@ -249,17 +260,6 @@ const publications = [
     "badge": "aaai",
     "venueBadge": "AAAI 2027",
     "description": "Revealed how contextual interactions shape implicit gender bias in language models, demonstrating the limitations of auditing semantic cues in isolation."
-  },
-  {
-    "title": "SymSelect: Recovering Symmetry Alignment When Validity Depends on the Sample",
-    "authors": "Haotian Ma, Ruqi Yang",
-    "venueFull": "ICLR 2027 Submission",
-    "category": "reliable-ai-and-llm-reasoning",
-    "year": 2027,
-    "badge": "submitted",
-    "venueBadge": "ICLR 2027 Submission",
-    "description": "Built reliable representation alignment by selecting symmetrical pairs, derived conditions for beneficial alignment updates and recovered 77–92% of supervised gains.",
-    "code": "https://github.com/AtheavenMa/SymSelect"
   },
   {
     "title": "Interpretable Complex-Valued Neural Networks for Privacy Protection",
@@ -278,7 +278,7 @@ const openSource = [
     "html": "<strong>Founder of <a href=\"https://github.com/OpenSAE\">OpenSAE</a>:</strong> Founded an open research initiative to make mechanistic interpretability more accessible, connecting reusable research infrastructure with reproducible experiments and collaborative AI research."
   },
   {
-    "html": "<strong>Owner of <a href=\"https://github.com/OpenSAE/EverResearch\">ResearchHarness</a>:</strong> Built a research framework that enables AI agents to understand, organize, and maintain complex research projects, saving researchers time spent managing code and experiments."
+    "html": "<strong>Owner of <a href=\"https://github.com/OpenSAE/EverResearch\">EverResearch</a>:</strong> Built a research framework that enables AI agents to understand, organize, and maintain complex research projects, saving researchers time spent managing code and experiments."
   },
   {
     "html": "<strong>Owner of <a href=\"https://github.com/OpenSAE/SAEBase\">SAEBase</a>:</strong> Built an open research platform that turns interpretability methods into reusable building blocks, enabling researchers and AI agents to investigate language model behavior and test new scientific ideas."

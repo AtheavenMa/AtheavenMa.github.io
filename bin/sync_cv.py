@@ -130,12 +130,18 @@ def publications_from(lines, links):
             author_line = body[authors_at]
             labels = LABELS.findall(author_line)
             authors = normalize(LABELS.sub("", author_line))
-            description = normalize(" ".join(body[authors_at + 1:]))
+            description_lines = body[authors_at + 1:]
+            first_line = column(description_lines[0]) if description_lines else []
+            decision_pending = len(first_line) == 2 and first_line[0] == "Decision Pending"
+            if decision_pending:
+                venue = f"{venue} · Decision Pending"
+                description_lines[0] = first_line[1]
+            description = normalize(" ".join(description_lines))
             require(authors and description, f"Incomplete paper entry: {paper_title}")
+            badge = "submitted" if decision_pending or match[3] == "Submission" else match[1].lower()
             paper = dict(title=html.escape(paper_title), authors=html.escape(authors),
                          venueFull=html.escape(venue), category=category, year=int(match[2]),
-                         badge="submitted" if match[3] == "Submission" else match[1].lower(),
-                         venueBadge=html.escape(venue), description=html.escape(description))
+                         badge=badge, venueBadge=html.escape(venue), description=html.escape(description))
             for label in labels:
                 linked = next(links, None)
                 require(linked and linked[0] == label, f"Missing or mismatched {label} link for {paper_title}")
