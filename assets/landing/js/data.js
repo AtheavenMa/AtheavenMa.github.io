@@ -8,6 +8,10 @@ const socials = [
 
 const news = [
   {
+    date: "Dec 7, 2026",
+    html: 'I’m heading to Atlanta for <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2026</a>. If you’ll be there, I’d love to chat!',
+  },
+  {
     date: "Nov 25, 2026",
     html: 'Released <a href="https://github.com/OpenSAE/EverResearch/releases/tag/v0.3.1" target="_blank" rel="noopener">EverResearch 0.3.1</a>, an open-source toolkit for maintaining research projects and reproducing experiments.',
   },

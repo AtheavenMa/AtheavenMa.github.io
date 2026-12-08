@@ -79,7 +79,16 @@ function renderContent() {
 
   const pubList = document.getElementById("pubList");
   if (pubList) {
-    publications.forEach((p) => {
+    let currentYear;
+    [...publications].sort((a, b) => b.year - a.year).forEach((p) => {
+      if (p.year !== currentYear) {
+        currentYear = p.year;
+        const heading = document.createElement("h3");
+        heading.className = "pub-year";
+        heading.dataset.year = currentYear;
+        heading.textContent = currentYear;
+        pubList.appendChild(heading);
+      }
       const article = document.createElement("article");
       article.className = "pub-card reveal";
       article.dataset.year = p.year;
@@ -100,7 +109,7 @@ function renderContent() {
         : "";
       article.innerHTML =
         `<div class="pub-venue-badge venue-${p.badge}">${p.venueBadge}</div>` +
-        `<div class="pub-body"><h3 class="pub-title">${title}</h3>` +
+        `<div class="pub-body"><h4 class="pub-title">${title}</h4>` +
         `<p class="pub-authors">${highlightMe(p.authors)}</p>` +
         `<p class="pub-venue">${p.venueFull}</p><p>${p.description}</p>${links}</div>`;
       pubList.appendChild(article);
@@ -217,7 +226,7 @@ if (pubFilters && pubSearch) {
 let activeFilter = "all";
 function applyPubFilters() {
   const q = deburr(pubSearch?.value || "");
-  let shown = 0;
+  const visibleYears = new Set();
   document.querySelectorAll(".pub-card").forEach((card) => {
     const category = card.dataset.category || "";
     const matchesFilter = activeFilter === "all" || category === activeFilter;
@@ -225,10 +234,13 @@ function applyPubFilters() {
     const visible = matchesFilter && matchesSearch;
     card.hidden = !visible;
     card.style.display = visible ? "" : "none";
-    if (visible) shown += 1;
+    if (visible) visibleYears.add(card.dataset.year);
+  });
+  document.querySelectorAll(".pub-year").forEach((heading) => {
+    heading.hidden = !visibleYears.has(heading.dataset.year);
   });
   const empty = document.getElementById("pubEmpty");
-  if (empty) empty.hidden = shown !== 0;
+  if (empty) empty.hidden = visibleYears.size !== 0;
 }
 pubFilters?.addEventListener("click", (event) => {
   const button = event.target.closest(".filter-btn");

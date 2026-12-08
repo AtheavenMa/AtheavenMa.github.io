@@ -242,6 +242,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-top: 1px solid var(--editorial-rule);
   gap: 0;
 }
+#papers .pub-year {
+  border-bottom: 1px solid var(--editorial-rule);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  padding: 19px 0 10px;
+}
 #papers .pub-card {
   background: transparent;
   border: 0;

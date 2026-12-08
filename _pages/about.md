@@ -21,7 +21,7 @@ search_exclude: true
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/landing/css/style.css?v=20261022-coling-single-line" />
-  <link rel="stylesheet" href="/assets/landing/css/editorial.css?v=20261022-fluid-hero-research" />
+  <link rel="stylesheet" href="/assets/landing/css/editorial.css?v={{ site.time | date: '%s' }}" />
   <style>
     .venue-cvpr { background: rgba(30, 58, 138, 0.14); color: #1e3a8a; }
     .venue-icml { background: rgba(234, 88, 12, 0.14); color: #c2410c; }
@@ -53,6 +53,7 @@ search_exclude: true
     <div class="nav-inner">
       <a href="#top" class="nav-brand">Haotian&nbsp;Ma</a>
       <nav class="nav-links" id="navLinks">
+        <a href="#news" class="nav-link">News</a>
         <a href="#education" class="nav-link">Education</a>
         <a href="#research" class="nav-link">Research</a>
         <a href="#papers" class="nav-link">Papers</a>
@@ -61,7 +62,6 @@ search_exclude: true
         <a href="#work" class="nav-link">Experience</a>
         <a href="#awards" class="nav-link">Awards</a>
         <a href="#service" class="nav-link">Service</a>
-        <a href="#news" class="nav-link">News</a>
         <a href="#life" class="nav-link">Life</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -98,6 +98,14 @@ search_exclude: true
         <figure class="hero-photo photo-frame reveal">
           <img src="/assets/img/haotian_profile.png" alt="Portrait of Haotian Ma" loading="eager" />
         </figure>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="container">
+        <h2 class="section-title reveal">News</h2>
+        <ul class="news-list" id="newsList"></ul>
+        <button class="btn btn-ghost" id="newsToggle" hidden>Show older news</button>
       </div>
     </section>
 
@@ -165,14 +173,6 @@ search_exclude: true
           <h2 class="section-title reveal">Teaching</h2>
           <ul class="simple-list" id="teachingList"></ul>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="news">
-      <div class="container">
-        <h2 class="section-title reveal">News</h2>
-        <ul class="news-list" id="newsList"></ul>
-        <button class="btn btn-ghost" id="newsToggle" hidden>Show older news</button>
       </div>
     </section>
 
