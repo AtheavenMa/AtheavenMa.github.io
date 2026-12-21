@@ -8,16 +8,16 @@ const socials = [
 
 const news = [
   {
-    date: "Dec 21, 2026",
+    date: "Dec 16, 2026",
     html: '<strong>Behavioral Compositionality of Sparse Autoencoder Representations</strong> was accepted to ICLR 2027!',
-  },
-  {
-    date: "Dec 21, 2026",
-    html: "<strong>Compositional Gender Associations in Language Models</strong> was accepted to AAAI 2027!",
   },
   {
     date: "Dec 7, 2026",
     html: 'I’m heading to Atlanta for <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2026</a>. If you’ll be there, I’d love to chat!',
+  },
+  {
+    date: "Dec 4, 2026",
+    html: "<strong>Compositional Gender Associations in Language Models</strong> was accepted to AAAI 2027!",
   },
   {
     date: "Nov 25, 2026",

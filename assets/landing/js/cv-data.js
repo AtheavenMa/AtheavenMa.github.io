@@ -1,5 +1,5 @@
 // Generated from CV.pdf by bin/sync_cv.py.
-const cvUrl = "/CV.pdf?v=610375d16bf8";
+const cvUrl = "/CV.pdf?v=8130b58b1904";
 const education = [
   {
     "title": "University of Wisconsin–Madison",
@@ -334,7 +334,7 @@ const skills = [
     "html": "<strong>LLM Evaluation &amp; Safety:</strong> Benchmark design, LLM-as-a-Judge, bias evaluation, steering vectors, sparse autoencoders, SHAP"
   },
   {
-    "html": "<strong>Inference &amp; GPU Optimization:</strong> vLLM, KV cache reuse, speculative decoding, FlashAttention, PyTorch, C++, CUDA"
+    "html": "<strong>Inference &amp; GPU Optimization:</strong> vLLM, KV cache reuse, speculative decoding, FlashAttention, PyTorch, C++, CUDA, Python"
   }
 ];
 const awards = [
