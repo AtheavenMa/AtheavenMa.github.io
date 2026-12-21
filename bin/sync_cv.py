@@ -201,27 +201,151 @@ def awards_from(lines):
     return awards
 
 
+def resume_papers(reader, selected, submissions):
+    page = reader.pages[0]
+    boundaries = {}
+
+    def visit(text, cm, tm, *_):
+        label = text.strip()
+        if label in {"UBLICATIONS", "XPERIENCE"}:
+            boundaries[label] = tm[4] * cm[1] + tm[5] * cm[3] + cm[5]
+
+    page.extract_text(visitor_text=visit)
+    lower, upper = boundaries["XPERIENCE"], boundaries["UBLICATIONS"]
+    annotations = []
+    for reference in page.get("/Annots", []):
+        item = reference.get_object()
+        left, bottom, *_ = map(float, item["/Rect"])
+        url = str((item.get("/A") or {}).get("/URI", ""))
+        if lower < bottom < upper and urlsplit(url).scheme == "https":
+            annotations.append((-bottom, left, url))
+    urls = iter(url for _, _, url in sorted(annotations))
+    sentence_end = re.compile(r"(?:, ((?:19|20)\d{2})|Under Review)\.((?: \[(?:PDF|Code)\])*)\s*(?:\n|$)")
+    groups = [
+        dict(title="Selected Publications", category="selected-publications"),
+        dict(title="Peer Review Submissions", category="peer-review-submissions"),
+    ]
+    papers = []
+    for group, source in zip(groups, (selected, submissions), strict=True):
+        source = source.strip()
+        start = 0
+        for match in sentence_end.finditer(source):
+            entry = normalize(source[start:match.start()])
+            authors, content = entry.split(". ", 1)
+            title, _, venue = content.rpartition(".")
+            title, venue = title.strip(), venue.strip().removeprefix("In ")
+            require(authors and title, f"Missing publication information: {entry}")
+            year = int(match[1]) if match[1] else None
+            if year:
+                abbreviation = re.search(r"\(([A-Za-z]+)\)$", venue)
+                badge = abbreviation[1] if abbreviation else venue
+                venue_full = f"{venue}, {year}"
+                venue_badge = f"{badge} {year}"
+            else:
+                badge, venue_full, venue_badge = "submitted", "Under Review", "Under Review"
+            if authors.endswith("et al"):
+                authors += "."
+            paper = dict(title=html.escape(title), authors=html.escape(authors), year=year,
+                         venueFull=html.escape(venue_full), badge=badge.lower(),
+                         venueBadge=html.escape(venue_badge), category=group["category"])
+            for label in re.findall(r"\[(PDF|Code)\]", match[2]):
+                url = next(urls, None)
+                require(url, f"Missing {label} link for {title}")
+                paper[label.lower()] = html.escape(url, quote=True)
+            papers.append(paper)
+            start = match.end()
+        require(start == len(source), f"Unparsed publication text: {source[start:]}")
+    require(next(urls, None) is None, "Unmatched publication hyperlink in the CV")
+    return groups, papers
+
+
+def resume_experience(lines):
+    experience = []
+    pending = None
+    for line in lines:
+        fields = column(line)
+        if len(fields) == 2 and "|" not in fields[0] and len(line) - len(line.lstrip()) > 3:
+            pending = None
+            name, role = fields
+            experience.append(dict(title=html.escape(name), aside=html.escape(role), items=[]))
+        elif "|" in fields[0] and line == line.lstrip():
+            name, topic = map(str.strip, fields[0].split("|", 1))
+            aside = normalize(fields[1]) if len(fields) == 2 else ""
+            pending = dict(title=html.escape(name), aside=html.escape(aside),
+                           lines=[dict(text=html.escape(topic))], points=[])
+            experience[-1]["items"].append(pending)
+        else:
+            require(pending is not None, f"Unexpected experience line: {line.strip()}")
+            line = normalize(line)
+            points = pending["points"]
+            if not points or (points[-1].endswith(".") and line[0].isupper()):
+                points.append(html.escape(line))
+            else:
+                points[-1] += " " + html.escape(line)
+    return experience
+
+
+def resume_fields(reader):
+    plain = "\n".join(page.extract_text() for page in reader.pages)
+    layout = "\n".join(page.extract_text(extraction_mode="layout") for page in reader.pages)
+    left = re.split(r"(?m)^SELECTED +PUBLICATIONS\s*\n", plain, maxsplit=1)[1]
+    selected, submitted = re.split(r"(?m)^PEER REVIEW +SUBMISSIONS\s*\n", left, maxsplit=1)
+    submitted = submitted.split("\n* Equal contribution", 1)[0]
+    groups, papers = resume_papers(reader, selected, submitted)
+    parts = re.split(r"(?m)^(EDUCATION|SELECTED PUBLICATIONS|EXPERIENCE(?: \(CONT’D\))?|"
+                     r"TECHNICAL SKILLS|HONORS AND AWARDS|ACADEMIC SERVICE)[ \t]*$", layout)
+    data = dict(zip(parts[1::2], (body.splitlines() for body in parts[2::2]), strict=True))
+    data = {key: [line for line in body if line.strip()] for key, body in data.items()}
+    education = []
+    for school, degree in zip(data["EDUCATION"][::2], data["EDUCATION"][1::2], strict=True):
+        name, date = column(school)
+        program, advisor = column(degree)
+        name, location = name.split(", ", 1)
+        education.append(dict(title=html.escape(name), aside=html.escape(date),
+                              lines=[dict(text=html.escape(text)) for text in (location, program)],
+                              points=[html.escape(advisor)]))
+    skills = [dict(html=f"<strong>{html.escape(name)}:</strong> {html.escape(body)}")
+              for name, body in map(column, data["TECHNICAL SKILLS"])]
+    services = labeled_entries(data["ACADEMIC SERVICE"], list_items=True)
+    teaching = [entry for entry in services if entry["title"].startswith("Teaching Assistant")]
+    experience = resume_experience(data["EXPERIENCE"] + data["EXPERIENCE (CONT’D)"])
+    return dict(
+        education=education, publicationGroups=groups, publications=papers,
+        openSource=[
+            dict(html='<strong><a href="https://github.com/OpenSAE">OpenSAE</a></strong> · Founder &amp; Maintainer'),
+            dict(html='<strong><a href="https://github.com/OpenSAE/SAEBase">SAEBase</a></strong> · LLM evaluation framework and '
+                      '<a href="https://huggingface.co/datasets/OpenSAE/SAEBase-Evaluation">evaluation dataset</a>'),
+            dict(html='<strong><a href="https://github.com/OpenSAE/EverResearch">EverResearch</a></strong> · Owner'),
+        ],
+        workExperience=experience, skills=skills, awards=awards_from(data["HONORS AND AWARDS"]),
+        service=[entry for entry in services if entry not in teaching], teaching=teaching,
+    )
+
+
 def main():
     pdf = ROOT / "CV.pdf"
     reader = PdfReader(pdf)
-    data = sections(reader)
-    paper_links, project_links = annotated_links(reader)
-    research, papers = publications_from(data["RESEARCH"], paper_links)
     version = hashlib.sha256(pdf.read_bytes()).hexdigest()[:12]
-    fields = dict(
-        cvUrl=f"/CV.pdf?v={version}", education=positions(data["EDUCATION"]),
-        researchExperience=research, publications=papers,
-        openSource=labeled_entries(data["OPEN SOURCE"], project_links),
-        skills=labeled_entries(data["SKILLS"]), workExperience=positions(data["EXPERIENCE"]),
-        awards=awards_from(data["AWARDS"]), service=labeled_entries(data["PROFESSIONAL SERVICE"], list_items=True),
-        teaching=labeled_entries(data["TEACHING EXPERIENCE"], list_items=True),
-    )
+    fields = dict(cvUrl=f"/CV.pdf?v={version}")
+    if "SELECTED PUBLICATIONS" in reader.pages[0].extract_text(extraction_mode="layout"):
+        fields.update(resume_fields(reader))
+    else:
+        data = sections(reader)
+        paper_links, project_links = annotated_links(reader)
+        research, papers = publications_from(data["RESEARCH"], paper_links)
+        fields.update(
+            education=positions(data["EDUCATION"]), publicationGroups=research, publications=papers,
+            openSource=labeled_entries(data["OPEN SOURCE"], project_links),
+            skills=labeled_entries(data["SKILLS"]), workExperience=positions(data["EXPERIENCE"]),
+            awards=awards_from(data["AWARDS"]), service=labeled_entries(data["PROFESSIONAL SERVICE"], list_items=True),
+            teaching=labeled_entries(data["TEACHING EXPERIENCE"], list_items=True),
+        )
     out = ROOT / "assets/landing/js/cv-data.js"
     out.write_text("// Generated from CV.pdf by bin/sync_cv.py.\n" + "".join(
         f"const {key} = {json.dumps(value, indent=2, ensure_ascii=False)};\n"
         for key, value in fields.items()
     ), encoding="utf-8")
-    print(f"Generated {len(papers)} papers and {len(research)} research directions from CV.pdf ({version})")
+    print(f"Generated {len(fields['publications'])} papers from CV.pdf ({version})")
 
 
 if __name__ == "__main__":

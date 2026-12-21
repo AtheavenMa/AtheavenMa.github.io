@@ -10,12 +10,11 @@ search_exclude: true
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Haotian Ma</title>
-  <meta name="description" content="Haotian Ma is a Computer Science Ph.D. candidate at UW–Madison researching mechanistic interpretability, AI safety, LLM reasoning, and reliable model evaluation. Founder of OpenSAE and creator of SAEBase." />
+  <meta name="description" content="Haotian Ma is a Ph.D. candidate in Computer Sciences at the University of Wisconsin–Madison and the founder of OpenSAE." />
   <meta property="og:title" content="Haotian Ma" />
-  <meta property="og:description" content="Mechanistic interpretability, AI safety, and reliable model evaluation. Founder of OpenSAE and developer of SAEBase research infrastructure." />
+  <meta property="og:description" content="Ph.D. candidate in Computer Sciences at the University of Wisconsin–Madison and founder of OpenSAE." />
   <meta property="og:image" content="https://atheavenma.github.io/assets/img/haotian_profile.png" />
   <meta property="og:url" content="https://atheavenma.github.io/" />
-  <meta name="keywords" content="Haotian Ma, mechanistic interpretability, AI safety, sparse autoencoders, SAEBase, OpenSAE, LLM evaluation, representation analysis" />
   <link rel="canonical" href="https://atheavenma.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +54,6 @@ search_exclude: true
       <nav class="nav-links" id="navLinks">
         <a href="#news" class="nav-link">News</a>
         <a href="#education" class="nav-link">Education</a>
-        <a href="#research" class="nav-link">Research</a>
         <a href="#papers" class="nav-link">Papers</a>
         <a href="#open-source" class="nav-link">Open Source</a>
         <a href="#skills" class="nav-link">Skills</a>
@@ -80,15 +78,8 @@ search_exclude: true
       <div class="container hero-inner">
         <div class="hero-text">
           <h1 class="hero-name">Haotian Ma</h1>
-          <p class="hero-lede reveal"><strong><em>Connecting Human and Artificial Intelligence.</em></strong></p>
           <p class="hero-bio reveal">
             Hi, I’m Haotian, a Ph.D. candidate in <a href="https://www.cs.wisc.edu/" target="_blank" rel="noopener">Computer Science</a> at the <a href="https://www.wisc.edu/" target="_blank" rel="noopener">University of Wisconsin–Madison</a>, advised by Prof. <a href="https://daifengwanglab.org/" target="_blank" rel="noopener">Daifeng Wang</a>. I have also worked with Profs. <a href="https://pages.cs.wisc.edu/~aws/" target="_blank" rel="noopener">Aws Albarghouthi</a> and <a href="https://pages.cs.wisc.edu/~fredsala/" target="_blank" rel="noopener">Frederic Sala</a>, and previously with Prof. <a href="http://qszhang.com/" target="_blank" rel="noopener">Quanshi Zhang</a> during a research internship at the <a href="https://jhc.sjtu.edu.cn/" target="_blank" rel="noopener">John Hopcroft Center</a>.
-          </p>
-          <p class="hero-bio reveal">
-            My research focuses on <strong>mechanistic interpretability, agentic AI, and AI for scientific discovery</strong>. I investigate how neural networks represent knowledge and how learned features interact to shape model behavior. I combine theoretical analysis with large-scale experiments to develop more interpretable and reliable AI systems.
-          </p>
-          <p class="hero-bio reveal">
-            I founded <a href="https://github.com/OpenSAE" target="_blank" rel="noopener noreferrer"><strong>OpenSAE</strong></a> to build open research infrastructure for a future where humans and AI agents conduct scientific research together. My long-term goal is to make AI a powerful scientific collaborator, expanding what researchers can understand, investigate, and discover.
           </p>
           <p class="hero-bio reveal">
             I am seeking <strong>Research Scientist and postdoctoral opportunities</strong> in frontier AI research.
@@ -116,13 +107,6 @@ search_exclude: true
       </div>
     </section>
 
-    <section class="section" id="research">
-      <div class="container">
-        <h2 class="section-title reveal">Research</h2>
-        <div class="cv-module" id="researchList"></div>
-      </div>
-    </section>
-
     <section class="section section-alt" id="papers">
       <div class="container">
         <h2 class="section-title reveal">Papers</h2>
@@ -130,6 +114,7 @@ search_exclude: true
           <button class="filter-btn active" data-filter="all">All</button>
           <input type="search" id="pubSearch" class="pub-search" placeholder="Search title, venue, author..." aria-label="Search papers" />
         </div>
+        <p class="reveal"><strong>*</strong> Equal contribution · <strong>†</strong> Corresponding author</p>
         <div class="pub-list" id="pubList"></div>
         <p class="pub-empty" id="pubEmpty" hidden>No papers match your filter or search.</p>
       </div>
@@ -247,7 +232,7 @@ search_exclude: true
       publications.forEach((p) => {
         p.authors = linkPeople(p.authors);
       });
-      [researchExperience, education, workExperience].forEach((list) => list.forEach(linkEntry));
+      [education, workExperience].forEach((list) => list.forEach(linkEntry));
       openTo.splice(
         0,
         openTo.length,

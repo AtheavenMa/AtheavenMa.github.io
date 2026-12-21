@@ -45,14 +45,6 @@ function renderCvEntry(item, level, collapsible) {
       `${chevron}</button><div class="cv-fold-panel">${nested}</div></article>`
     );
   }
-  if (level > 1 && list) {
-    return (
-      `<article class="cv-entry cv-fold">` +
-      `<button type="button" class="cv-fold-toggle" aria-expanded="false">` +
-      `<span class="cv-fold-main"><div class="cv-entry-top"><${tag} class="cv-title">${item.title}</${tag}>${aside}</div>${lines}</span>` +
-      `${chevron}</button><div class="cv-fold-panel">${list}</div></article>`
-    );
-  }
   const shown = level > 1 ? "cv-entry" : "cv-entry reveal";
   return (
     `<article class="${shown}"><div class="cv-entry-top">` +
@@ -70,25 +62,26 @@ function renderContent() {
 
   const newsList = document.getElementById("newsList");
   const newsToggle = document.getElementById("newsToggle");
+  const visibleNewsCount = 5;
   if (newsList) {
     newsList.innerHTML = news.map((n, i) =>
-      `<li class="news-item reveal${i >= 4 ? " hidden-news" : ""}"><span class="news-date">${n.date}</span><p>${n.html}</p></li>`
+      `<li class="news-item reveal${i >= visibleNewsCount ? " hidden-news" : ""}"><span class="news-date">${n.date}</span><p>${n.html}</p></li>`
     ).join("");
-    if (newsToggle && news.length > 4) newsToggle.hidden = false;
+    if (newsToggle && news.length > visibleNewsCount) newsToggle.hidden = false;
   }
 
   const pubList = document.getElementById("pubList");
   if (pubList) {
-    [...publications].sort((a, b) => b.year - a.year).forEach((p) => {
+    publications.forEach((p) => {
       const article = document.createElement("article");
       article.className = "pub-card reveal";
-      article.dataset.year = p.year;
+      article.dataset.year = p.year ?? "";
       article.dataset.category = p.category || "";
       article.dataset.search = deburr([p.title, p.authors, p.venueFull, p.description, p.year].join(" "));
       const paperUrl = p.pdf || p.paper || p.url || "";
       const title = paperUrl ? `<a href="${paperUrl}" target="_blank" rel="noopener noreferrer">${p.title}</a>` : p.title;
       const availableLinks = [
-        ["Paper", p.pdf],
+        ["PDF", p.pdf],
         ["Paper", p.paper || p.url],
         ["Code", p.code],
         ["Demo", p.demo],
@@ -102,12 +95,11 @@ function renderContent() {
         `<div class="pub-venue-badge venue-${p.badge}">${p.venueBadge}</div>` +
         `<div class="pub-body"><h3 class="pub-title">${title}</h3>` +
         `<p class="pub-authors">${highlightMe(p.authors)}</p>` +
-        `<p class="pub-venue">${p.venueFull}</p><p>${p.description}</p>${links}</div>`;
+        `<p class="pub-venue">${p.venueFull}</p>${p.description ? `<p>${p.description}</p>` : ""}${links}</div>`;
       pubList.appendChild(article);
     });
   }
 
-  renderCvModule("researchList", researchExperience, { collapsible: true });
   renderCvModule("educationList", education);
   renderCvModule("workList", workExperience);
 
@@ -206,7 +198,7 @@ newsToggle?.addEventListener("click", () => {
 const pubFilters = document.getElementById("pubFilters");
 const pubSearch = document.getElementById("pubSearch");
 if (pubFilters && pubSearch) {
-  researchExperience.forEach(({ title, category }) => {
+  publicationGroups.forEach(({ title, category }) => {
     const button = document.createElement("button");
     button.className = "filter-btn";
     button.dataset.filter = category;

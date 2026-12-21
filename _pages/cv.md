@@ -9,8 +9,7 @@ description: Current academic curriculum vitae of Haotian Ma.
 
 # Curriculum Vitae
 
-My current two-page academic CV includes research in mechanistic interpretability,
-agentic AI, AI for scientific discovery, and open-source research infrastructure.
+My CV includes publications, research experience, technical skills, honors, and academic service.
 
 [Download my CV (PDF)](/CV.pdf?v={{ site.time | date: '%s' }}){: .btn .btn-primary }
 
