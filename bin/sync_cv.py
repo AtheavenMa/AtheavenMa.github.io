@@ -274,8 +274,11 @@ def resume_experience(lines):
         if len(fields) == 2 and "|" not in fields[0] and len(line) - len(line.lstrip()) > 3:
             pending = None
             name, role = fields
-            role = role.partition(" | ")[0]
-            experience.append(dict(title=html.escape(name), aside=html.escape(role), items=[]))
+            role, _, date = role.partition(" | ")
+            organization = dict(title=html.escape(name), aside=html.escape(role), items=[])
+            if date:
+                organization["date"] = html.escape(date)
+            experience.append(organization)
         elif "|" in fields[0] and line == line.lstrip():
             name, topic = map(str.strip, fields[0].split("|", 1))
             aside = normalize(fields[1]) if len(fields) == 2 else ""
@@ -287,8 +290,8 @@ def resume_experience(lines):
             download_stat = re.fullmatch(r"Hugging Face\s+([\d,]+\+?) downloads", aside) if dataset else None
             if download_stat:
                 aside = ""
-            pending = dict(title=html.escape(name), aside=html.escape(aside),
-                           lines=[dict(text=html.escape(topic))], points=[])
+            pending = dict(title=html.escape(name), topic=html.escape(topic),
+                           aside=html.escape(aside), points=[])
             if github_stat:
                 pending["github"] = dict(url=repository, stars=github_stat[1])
             if download_stat:

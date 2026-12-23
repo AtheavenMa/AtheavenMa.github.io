@@ -28,7 +28,8 @@ function highlightMe(authors) {
 
 function renderCvEntry(item, level, collapsible) {
   const tag = level > 1 ? "h4" : "h3";
-  const aside = item.aside ? `<p class="cv-aside">${item.aside}</p>` : "";
+  const date = item.date ? ` <span aria-hidden="true">|</span> <span class="cv-work-date">${item.date}</span>` : "";
+  const aside = item.aside || date ? `<p class="cv-aside">${item.aside || ""}${date}</p>` : "";
   const lines = (item.lines || [])
     .map((line) => `<p class="cv-line${line.em ? " em" : ""}">${highlightMe(line.text)}</p>`)
     .join("");
@@ -52,10 +53,13 @@ function renderCvEntry(item, level, collapsible) {
     const label = github || dataset || item.aside
       ? `<span class="cv-aside cv-work-meta">${github}${dataset}${item.aside ? `<span>${item.aside}</span>` : ""}</span>`
       : "";
+    const topic = item.topic
+      ? ` <span class="cv-work-topic"><span aria-hidden="true">|</span> ${item.topic}</span>`
+      : "";
     return (
       `<details class="cv-entry cv-work-project">` +
       `<summary class="cv-work-summary"><span class="cv-entry-top">` +
-      `<span class="cv-title">${item.title}</span>${label}</span></summary>` +
+      `<span class="cv-work-heading"><span class="cv-title">${item.title}</span>${topic}</span>${label}</span></summary>` +
       `${lines}${list}${nested}</details>`
     );
   }

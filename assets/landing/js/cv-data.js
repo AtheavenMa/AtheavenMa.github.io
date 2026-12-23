@@ -184,12 +184,8 @@ const workExperience = [
     "items": [
       {
         "title": "SAEBase for LLM Evaluation",
+        "topic": "Research Infrastructure",
         "aside": "",
-        "lines": [
-          {
-            "text": "Research Infrastructure"
-          }
-        ],
         "points": [
           "Built SAEBase, a framework for evaluating LLM behavior. Integrated feature interpretation, ablation and model steering so researchers can test which features drive a model’s predictions.",
           "Published a comprehensive evaluation dataset on Hugging Face with 8.6M feature observations from Llama 3.1 8B, Qwen3, Qwen3.5 9B, DeepSeek-R1-Distill-Llama-8B, Gemma 2, Gemma 3 and GPT-2. The dataset supports comparisons of feature rankings across 12 benchmarks, including MMLU-Pro, GSM8K, HumanEval, TruthfulQA and HarmBench."
@@ -205,19 +201,16 @@ const workExperience = [
       },
       {
         "title": "Predicting How LLM Features Interact",
+        "topic": "Mechanistic Interpretability + Model Steering",
         "aside": "ICLR 2027",
-        "lines": [
-          {
-            "text": "Mechanistic Interpretability + Model Steering"
-          }
-        ],
         "points": [
           "Introduced SAE Additivity Residuals (SAR), the first framework to quantify how features interact to shape LLM behavior and to bound the ranking error caused by ignoring higher-order interactions.",
           "Showed that pairwise interactions explained most of the variation beyond individual feature effects, suggesting that key relationships between features can be identified without testing higher-order interactions.",
           "Ranked unseen combinations of steering vectors with a pairwise model using 1/64 of the full budget. On MMLU-Pro, SAR reduced weighted ranking error by 58% relative to an additive baseline."
         ]
       }
-    ]
+    ],
+    "date": "May 2026 – Present"
   },
   {
     "title": "EverResearch",
@@ -225,12 +218,8 @@ const workExperience = [
     "items": [
       {
         "title": "Evaluating Research Agents",
+        "topic": "RSI + Human-AI Collaboration",
         "aside": "",
-        "lines": [
-          {
-            "text": "RSI + Human-AI Collaboration"
-          }
-        ],
         "points": [
           "Framed Recursive Self-Improvement as a step-by-step process to diagnose the main bottlenecks in agent performance and designed a framework for evaluating research agents across 100+ papers with open-source code.",
           "Standardized each paper’s experimental setup and assessed how well agents review the literature, manage knowledge, propose novel methods, design experiments, optimize code for speed and collaborate with human researchers.",
@@ -241,7 +230,8 @@ const workExperience = [
           "stars": "305"
         }
       }
-    ]
+    ],
+    "date": "Sep 2026 – Present"
   },
   {
     "title": "University of Wisconsin–Madison",
@@ -249,12 +239,8 @@ const workExperience = [
     "items": [
       {
         "title": "Learning What Agents Can Safely Forget",
+        "topic": "Long-Horizon Agents + Memory Compression",
         "aside": "Under Review",
-        "lines": [
-          {
-            "text": "Long-Horizon Agents + Memory Compression"
-          }
-        ],
         "points": [
           "Developed a graph-based algorithm for compressing the working memory of long-horizon agents. It tracks dependencies across tool calls and selects the edits that save the most tokens while keeping predicted task failure risk below a threshold.",
           "Trained a risk model on agent rollouts across multiple compression strategies to predict the failure risk of each candidate edit.",
@@ -263,12 +249,8 @@ const workExperience = [
       },
       {
         "title": "Compositional Gender Associations in Language Models",
+        "topic": "Model Behavior + LLM Bias",
         "aside": "AAAI 2027",
-        "lines": [
-          {
-            "text": "Model Behavior + LLM Bias"
-          }
-        ],
         "points": [
           "Framed implicit bias in LLMs as a compositional prediction problem. Tested whether gender associations measured separately for two factors predict which pronoun a model favors when the factors conflict in the same sentence.",
           "Developed Midpoint-to-Contrast (M2C), a low-rank model that uses the average hidden state of two matched prompts to predict shifts in pronoun preference. Across six LLMs, M2C achieved 67–90% accuracy on unseen pairs of conflicting factors, compared with 21–56% for a baseline that sums the two factors’ individual effects."
@@ -276,12 +258,8 @@ const workExperience = [
       },
       {
         "title": "Spectral-Spatial Interpretation",
+        "topic": "Explainable AI + Game Theory",
         "aside": "NeurIPS 2026",
-        "lines": [
-          {
-            "text": "Explainable AI + Game Theory"
-          }
-        ],
         "points": [
           "Pioneered a framework that uses local Shapley values to jointly identify which image regions drive a model’s prediction and which spectral channels matter within each region. Connected spatial importance with each channel’s contribution through contextual aggregation, distinguishing SSI from the Owen value, which enforces global efficiency.",
           "Outperformed Integrated Gradients, DeepSHAP, KernelSHAP and RISE on joint attribution faithfulness across CUB-200, EuroSAT and HLS Burn Scar, with additional gains in spatial localization and spectral attribution."
@@ -289,18 +267,15 @@ const workExperience = [
       },
       {
         "title": "SegJointGene",
+        "topic": "Recursive Cell Segmentation + Spatial Gene Prioritization",
         "aside": "Bioinformatics 2026",
-        "lines": [
-          {
-            "text": "Recursive Cell Segmentation + Spatial Gene Prioritization"
-          }
-        ],
         "points": [
           "Developed SegJointGene, an entropy-guided framework that jointly segments cells and prioritizes genes to form a spatial distribution map. Refined cell boundaries iteratively using the genes most informative for each cell type and achieved higher molecular assignment accuracy than other methods.",
           "Identified genes involved in neuronal development and synaptic signaling in mouse brain tissue. In human tonsil tissue, the same framework recovered immune cell lineage markers, including CD3 for T cells and CD20 for B cells."
         ]
       }
-    ]
+    ],
+    "date": "Sep 2021 – Present"
   },
   {
     "title": "Shanghai Jiao Tong University",
@@ -308,18 +283,15 @@ const workExperience = [
     "items": [
       {
         "title": "Measuring Information Discarding",
+        "topic": "Representation Learning + Information Bottleneck Theory",
         "aside": "ICML 2022",
-        "lines": [
-          {
-            "text": "Representation Learning + Information Bottleneck Theory"
-          }
-        ],
         "points": [
           "Developed two entropy-based metrics to compare pixel-level information loss across layers and architectures. They distinguish the information a layer uses from what can be reconstructed from its features.",
           "Defined a concentration score to measure how much more information neural networks preserve about objects than about the background. Derived its relationship to feature extraction efficiency using information bottleneck theory and showed that higher scores correlated with higher classification accuracy."
         ]
       }
-    ]
+    ],
+    "date": "Jul 2018 – Jul 2019"
   }
 ];
 const skills = [

@@ -348,11 +348,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 #work .cv-module { gap: 18px; }
 #work .cv-entry { padding: 0; }
 #work .cv-children { gap: 10px; margin-top: 10px; }
+#work .cv-entry-top { flex-wrap: wrap; gap: 3px 16px; }
 #work .cv-title, #education .cv-title {
   font-size: 1.04rem;
   font-weight: 650;
   line-height: 1.45;
 }
+#work .cv-work-heading { min-width: 0; }
+#work .cv-work-topic { color: var(--text-soft); font-size: .9rem; }
+#work .cv-work-date { white-space: nowrap; }
 #work .cv-work-summary {
   align-items: start;
   cursor: pointer;
@@ -372,7 +376,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   width: 7px;
 }
 #work .cv-work-project[open] > .cv-work-summary::before { transform: rotate(45deg); }
-#work .cv-work-summary .cv-entry-top { flex: 1; }
+#work .cv-work-summary .cv-entry-top { flex: 1; min-width: 0; }
 #work .cv-work-summary:hover .cv-title { color: var(--accent); }
 #work .cv-work-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #work .cv-work-meta {
@@ -411,6 +415,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-size: .82rem;
   font-weight: 550;
 }
+#work .cv-aside { max-width: 100%; text-align: start; }
 
 /* Secondary detail retains content but no longer fights for attention. */
 #awards .box-list, #skills .box-list,
@@ -508,12 +513,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   #papers .pub-card { gap: 9px; grid-template-columns: minmax(0,1fr); padding: 21px 0; }
   #papers .pub-venue-badge { justify-self: start; }
   #papers .pub-search { min-width: min(100%,220px); }
-  #work .cv-entry-top, #education .cv-entry-top {
+  #education .cv-entry-top {
     align-items: flex-start;
     flex-direction: column;
     gap: 3px;
   }
-  #work .cv-aside, #education .cv-aside {
+  #education .cv-aside {
     max-width: none;
     text-align: left;
   }
