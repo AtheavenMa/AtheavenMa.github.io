@@ -378,6 +378,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 #work .cv-work-stat,
 #work .cv-github-link,
+#work .cv-dataset-link,
 #work .cv-stat-count {
   align-items: center;
   display: inline-flex;
@@ -389,12 +390,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--accent);
   text-decoration: underline;
 }
-#work .cv-stat-count,
-#work .cv-work-meta a.cv-stat-count {
-  color: var(--muted);
-  text-decoration: none;
-}
-#work .cv-work-meta a.cv-stat-count:hover { text-decoration: underline; }
 #work .cv-work-stat svg {
   display: block;
   height: 15px;
