@@ -23,6 +23,9 @@ EXPERIENCE_REPOSITORIES = {
     "SAEBase for LLM Evaluation": "https://github.com/OpenSAE/SAEBase",
     "Evaluating Research Agents": "https://github.com/OpenSAE/EverResearch",
 }
+EXPERIENCE_DATASETS = {
+    "SAEBase for LLM Evaluation": "https://huggingface.co/datasets/OpenSAE/SAEBase-Evaluation",
+}
 SUPPLEMENTAL_PAPERS = {
     "Spatial Phenotyping Linking Single Cell Genomics to Disease Pathology through Joint Deep Representation Learning":
         "https://www.researchgate.net/publication/410657317_Spatial_phenotyping_linking_single_cell_genomics_to_disease_pathology_through_joint_deep_representation_learning_phenoSPA_phenotypic_SPatial_Association_of_single_cells_Data",
@@ -276,13 +279,19 @@ def resume_experience(lines):
             name, topic = map(str.strip, fields[0].split("|", 1))
             aside = normalize(fields[1]) if len(fields) == 2 else ""
             repository = EXPERIENCE_REPOSITORIES.get(name)
-            github_stat = re.match(r"^GitHub\s+[\d,]+\b", aside) if repository else None
+            github_stat = re.match(r"^GitHub\s+([\d,]+)\b", aside) if repository else None
             if github_stat:
                 aside = aside[github_stat.end():].lstrip()
+            dataset = EXPERIENCE_DATASETS.get(name)
+            download_stat = re.fullmatch(r"Hugging Face\s+([\d,]+\+?) downloads", aside) if dataset else None
+            if download_stat:
+                aside = ""
             pending = dict(title=html.escape(name), aside=html.escape(aside),
                            lines=[dict(text=html.escape(topic))], points=[])
             if github_stat:
-                pending["github"] = dict(url=repository, label=github_stat.group())
+                pending["github"] = dict(url=repository, stars=github_stat[1])
+            if download_stat:
+                pending["dataset"] = dict(url=dataset, downloads=download_stat[1])
             experience[-1]["items"].append(pending)
         else:
             require(pending is not None, f"Unexpected experience line: {line.strip()}")

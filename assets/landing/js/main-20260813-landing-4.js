@@ -2,6 +2,8 @@ const deburr = (s) =>
   String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 const icons = {
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1L12 2Z"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>',
   email: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
   scholar: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2 1 8.5l4.03 2.38A6.97 6.97 0 0 0 5 12a7 7 0 1 0 13.97-1.12L21 9.66V16h2V8.5L12 2zm0 5a5 5 0 0 1 4.33 2.5L12 12.06 7.67 9.5A5 5 0 0 1 12 7z"/></svg>',
   github: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
@@ -37,11 +39,18 @@ function renderCvEntry(item, level, collapsible) {
     : "";
   if (collapsible && level > 1 && points) {
     const github = item.github
-      ? `<a class="cv-github-link" href="${item.github.url}" target="_blank" rel="noopener noreferrer" aria-label="${item.github.label} — ${item.title}">` +
-        `<span aria-hidden="true">${icons.github}</span>${item.github.label}</a>`
+      ? `<span class="cv-work-stat">` +
+        `<a class="cv-github-link" href="${item.github.url}" target="_blank" rel="noopener noreferrer" aria-label="GitHub — ${item.title}">` +
+        `<span aria-hidden="true">${icons.github}</span>GitHub</a>` +
+        `<a class="cv-stat-count" href="${item.github.url}/stargazers" target="_blank" rel="noopener noreferrer" aria-label="${item.github.stars} GitHub stars — ${item.title}">` +
+        `<span aria-hidden="true">${icons.star}</span>${item.github.stars}</a></span>`
       : "";
-    const label = github || item.aside
-      ? `<span class="cv-aside cv-work-meta">${github}${item.aside ? `<span>${item.aside}</span>` : ""}</span>`
+    const dataset = item.dataset
+      ? `<a class="cv-dataset-link cv-work-stat" href="${item.dataset.url}" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face — ${item.dataset.downloads} downloads">` +
+        `Hugging Face <span class="cv-stat-count"><span aria-hidden="true">${icons.download}</span>${item.dataset.downloads}</span></a>`
+      : "";
+    const label = github || dataset || item.aside
+      ? `<span class="cv-aside cv-work-meta">${github}${dataset}${item.aside ? `<span>${item.aside}</span>` : ""}</span>`
       : "";
     return (
       `<details class="cv-entry cv-work-project">` +

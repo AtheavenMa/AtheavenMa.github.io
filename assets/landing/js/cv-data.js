@@ -184,7 +184,7 @@ const workExperience = [
     "items": [
       {
         "title": "SAEBase for LLM Evaluation",
-        "aside": "Hugging Face 1,000+ downloads",
+        "aside": "",
         "lines": [
           {
             "text": "Research Infrastructure"
@@ -196,7 +196,11 @@ const workExperience = [
         ],
         "github": {
           "url": "https://github.com/OpenSAE/SAEBase",
-          "label": "GitHub 104"
+          "stars": "104"
+        },
+        "dataset": {
+          "url": "https://huggingface.co/datasets/OpenSAE/SAEBase-Evaluation",
+          "downloads": "1,000+"
         }
       },
       {
@@ -234,7 +238,7 @@ const workExperience = [
         ],
         "github": {
           "url": "https://github.com/OpenSAE/EverResearch",
-          "label": "GitHub 305"
+          "stars": "305"
         }
       }
     ]
