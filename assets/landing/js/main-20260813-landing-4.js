@@ -33,16 +33,15 @@ function renderCvEntry(item, level, collapsible) {
   const points = (item.points || []).map((point) => `<li>${highlightMe(point)}</li>`).join("");
   const list = points ? `<ul class="cv-points">${points}</ul>` : "";
   const nested = item.items?.length
-    ? `<div class="cv-children">${item.items.map((child) => renderCvEntry(child, level + 1)).join("")}</div>`
+    ? `<div class="cv-children">${item.items.map((child) => renderCvEntry(child, level + 1, collapsible)).join("")}</div>`
     : "";
-  const chevron =
-    `<svg class="cv-fold-chevron" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
-  if (collapsible && nested) {
+  if (collapsible && level > 1 && points) {
+    const label = item.aside ? `<span class="cv-aside">${item.aside}</span>` : "";
     return (
-      `<article class="cv-entry cv-fold reveal">` +
-      `<button type="button" class="cv-fold-toggle" aria-expanded="false">` +
-      `<span class="cv-fold-main"><div class="cv-entry-top"><${tag} class="cv-title">${item.title}</${tag}></div>${lines}</span>` +
-      `${chevron}</button><div class="cv-fold-panel">${nested}</div></article>`
+      `<details class="cv-entry cv-work-project">` +
+      `<summary class="cv-work-summary"><span class="cv-entry-top">` +
+      `<span class="cv-title">${item.title}</span>${label}</span></summary>` +
+      `${lines}${list}${nested}</details>`
     );
   }
   const shown = level > 1 ? "cv-entry" : "cv-entry reveal";
@@ -101,14 +100,13 @@ function renderContent() {
   }
 
   renderCvModule("educationList", education);
-  renderCvModule("workList", workExperience);
+  renderCvModule("workList", workExperience, { collapsible: true });
 
   const renderFacts = (id, items) => {
     const el = document.getElementById(id);
     if (!el || !items) return;
     el.innerHTML = items.map((item) => `<li class="reveal">${item.html}</li>`).join("");
   };
-  renderFacts("openSourceList", openSource);
   renderFacts("skillsList", skills);
   renderFacts("awardsList", awards);
 
@@ -118,13 +116,6 @@ function renderContent() {
   setHTML("teachingList", (typeof teaching === "undefined" ? [] : teaching).map(listItem).join(""));
   setHTML("openToList", openTo.map(listItem).join(""));
 
-  document.querySelectorAll(".cv-fold-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
-      const fold = button.closest(".cv-fold");
-      const open = fold.classList.toggle("is-open");
-      button.setAttribute("aria-expanded", String(open));
-    });
-  });
 }
 
 renderContent();

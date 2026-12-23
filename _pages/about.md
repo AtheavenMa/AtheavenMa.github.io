@@ -10,12 +10,12 @@ search_exclude: true
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Haotian Ma</title>
-  <meta name="description" content="Haotian Ma is a Computer Science Ph.D. candidate at UW–Madison researching mechanistic interpretability, AI safety, LLM reasoning, and reliable model evaluation. Founder of OpenSAE and creator of SAEBase." />
+  <meta name="description" content="Haotian Ma is a Computer Science Ph.D. candidate at UW–Madison researching explainable AI, recursive self-improvement, alignment, safety and evaluation, and long-horizon agents. Founder of OpenSAE and creator of SAEBase." />
   <meta property="og:title" content="Haotian Ma" />
-  <meta property="og:description" content="Mechanistic interpretability, AI safety, and reliable model evaluation. Founder of OpenSAE and developer of SAEBase research infrastructure." />
+  <meta property="og:description" content="Explainable AI, recursive self-improvement, alignment, safety and evaluation, and long-horizon agents. Founder of OpenSAE." />
   <meta property="og:image" content="https://atheavenma.github.io/assets/img/haotian_profile.png" />
   <meta property="og:url" content="https://atheavenma.github.io/" />
-  <meta name="keywords" content="Haotian Ma, mechanistic interpretability, AI safety, sparse autoencoders, SAEBase, OpenSAE, LLM evaluation, representation analysis" />
+  <meta name="keywords" content="Haotian Ma, explainable AI, recursive self-improvement, AI alignment, AI safety, LLM evaluation, long-horizon agents, sparse autoencoders, SAEBase, OpenSAE" />
   <link rel="canonical" href="https://atheavenma.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,7 +56,6 @@ search_exclude: true
         <a href="#news" class="nav-link">News</a>
         <a href="#education" class="nav-link">Education</a>
         <a href="#papers" class="nav-link">Papers</a>
-        <a href="#open-source" class="nav-link">Open Source</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#work" class="nav-link">Experience</a>
         <a href="#awards" class="nav-link">Awards</a>
@@ -84,7 +83,7 @@ search_exclude: true
             Hi, I’m Haotian, a Ph.D. candidate in <a href="https://www.cs.wisc.edu/" target="_blank" rel="noopener">Computer Science</a> at the <a href="https://www.wisc.edu/" target="_blank" rel="noopener">University of Wisconsin–Madison</a>, advised by Prof. <a href="https://daifengwanglab.org/" target="_blank" rel="noopener">Daifeng Wang</a>. I have also worked with Profs. <a href="https://pages.cs.wisc.edu/~aws/" target="_blank" rel="noopener">Aws Albarghouthi</a> and <a href="https://pages.cs.wisc.edu/~fredsala/" target="_blank" rel="noopener">Frederic Sala</a>, and previously with Prof. <a href="http://qszhang.com/" target="_blank" rel="noopener">Quanshi Zhang</a> during a research internship at the <a href="https://jhc.sjtu.edu.cn/" target="_blank" rel="noopener">John Hopcroft Center</a>.
           </p>
           <p class="hero-bio reveal">
-            My research focuses on <strong>mechanistic interpretability, agentic AI, and AI for scientific discovery</strong>. I investigate how neural networks represent knowledge and how learned features interact to shape model behavior. I combine theoretical analysis with large-scale experiments to develop more interpretable and reliable AI systems.
+            My research interests include <strong>explainable AI, recursive self-improvement, alignment, safety and evaluation, and long-horizon agents</strong>. I study how learned features interact to shape model behavior and how research agents use memory and tools to complete long-running tasks.
           </p>
           <p class="hero-bio reveal">
             I founded <a href="https://github.com/OpenSAE" target="_blank" rel="noopener noreferrer"><strong>OpenSAE</strong></a> to build open research infrastructure for a future where humans and AI agents conduct scientific research together. My long-term goal is to make AI a powerful scientific collaborator, expanding what researchers can understand, investigate, and discover.
@@ -125,13 +124,6 @@ search_exclude: true
         <p class="reveal"><strong>*</strong> Equal contribution · <strong>†</strong> Corresponding author</p>
         <div class="pub-list" id="pubList"></div>
         <p class="pub-empty" id="pubEmpty" hidden>No papers match your filter or search.</p>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="open-source">
-      <div class="container">
-        <h2 class="section-title reveal">Open Source</h2>
-        <ul class="box-list" id="openSourceList"></ul>
       </div>
     </section>
 

@@ -1,5 +1,5 @@
 // Generated from CV.pdf by bin/sync_cv.py.
-const cvUrl = "/CV.pdf?v=8130b58b1904";
+const cvUrl = "/CV.pdf?v=f05304135bb6";
 const education = [
   {
     "title": "University of Wisconsin–Madison",
@@ -43,6 +43,36 @@ const publicationGroups = [
   }
 ];
 const publications = [
+  {
+    "title": "EverResearch: Benchmarking Recursive Self-Improvement in AI Research Agents",
+    "authors": "Haotian Ma, Yiheng Su, Ziye Mei, Emmanouil-Vasileios Vlatakis-Gkaragkounis, Frederic Sala",
+    "year": null,
+    "venueFull": "Under Review",
+    "badge": "submitted",
+    "venueBadge": "Under Review",
+    "category": "peer-review-submissions",
+    "code": "https://github.com/OpenSAE/EverResearch"
+  },
+  {
+    "title": "Task-Preserving Working-Memory Compression for Long-Horizon LLM Agents",
+    "authors": "Bofeng Cao, Ruqi Yang, Shixiao Liang, Jiatong Yan, Lucy Li, Haotian Ma†",
+    "year": null,
+    "venueFull": "Under Review",
+    "badge": "submitted",
+    "venueBadge": "Under Review",
+    "category": "peer-review-submissions"
+  },
+  {
+    "title": "Representation Redistribution in Sparse Autoencoders",
+    "authors": "Ziye Mei, Haotian Ma†",
+    "year": null,
+    "venueFull": "Under Review",
+    "badge": "submitted",
+    "venueBadge": "Under Review",
+    "category": "peer-review-submissions",
+    "pdf": "https://arxiv.org/pdf/2610.21240",
+    "code": "https://github.com/OpenSAE/Redistribution-Sensitivity-Score"
+  },
   {
     "title": "Behavioral Compositionality of Sparse Autoencoder Representations",
     "authors": "Haotian Ma, Ziye Mei, Frederic Sala",
@@ -145,47 +175,6 @@ const publications = [
     "venueBadge": "CVIU 2019",
     "category": "selected-publications",
     "pdf": "https://www.sciencedirect.com/science/article/pii/S1077314218304442/pdfft?isDTMRedir=true&amp;download=true"
-  },
-  {
-    "title": "EverResearch: Benchmarking Recursive Self-Improvement in AI Research Agents",
-    "authors": "Haotian Ma, Yiheng Su, Ziye Mei, Emmanouil-Vasileios Vlatakis-Gkaragkounis, Frederic Sala",
-    "year": null,
-    "venueFull": "Under Review",
-    "badge": "submitted",
-    "venueBadge": "Under Review",
-    "category": "peer-review-submissions",
-    "code": "https://github.com/OpenSAE/EverResearch"
-  },
-  {
-    "title": "Task-Preserving Working-Memory Compression for Long-Horizon LLM Agents",
-    "authors": "Bofeng Cao, Ruqi Yang, Shixiao Liang, Jiatong Yan, Lucy Li, Haotian Ma†",
-    "year": null,
-    "venueFull": "Under Review",
-    "badge": "submitted",
-    "venueBadge": "Under Review",
-    "category": "peer-review-submissions"
-  },
-  {
-    "title": "Representation Redistribution in Sparse Autoencoders",
-    "authors": "Ziye Mei, Haotian Ma†",
-    "year": null,
-    "venueFull": "Under Review",
-    "badge": "submitted",
-    "venueBadge": "Under Review",
-    "category": "peer-review-submissions",
-    "pdf": "https://arxiv.org/pdf/2610.21240",
-    "code": "https://github.com/OpenSAE/Redistribution-Sensitivity-Score"
-  }
-];
-const openSource = [
-  {
-    "html": "<strong><a href=\"https://github.com/OpenSAE\">OpenSAE</a></strong> · Founder &amp; Maintainer"
-  },
-  {
-    "html": "<strong><a href=\"https://github.com/OpenSAE/SAEBase\">SAEBase</a></strong> · LLM evaluation framework and <a href=\"https://huggingface.co/datasets/OpenSAE/SAEBase-Evaluation\">evaluation dataset</a>"
-  },
-  {
-    "html": "<strong><a href=\"https://github.com/OpenSAE/EverResearch\">EverResearch</a></strong> · Owner"
   }
 ];
 const workExperience = [
@@ -231,7 +220,7 @@ const workExperience = [
         "aside": "GitHub 305",
         "lines": [
           {
-            "text": "RSI"
+            "text": "RSI + Human-AI Collaboration"
           }
         ],
         "points": [
@@ -247,7 +236,7 @@ const workExperience = [
     "aside": "Graduate Research Assistant",
     "items": [
       {
-        "title": "Preserving Task Context Across Tool Calls",
+        "title": "Learning What Agents Can Safely Forget",
         "aside": "Under Review",
         "lines": [
           {
@@ -256,7 +245,8 @@ const workExperience = [
         ],
         "points": [
           "Developed a graph-based algorithm for compressing the working memory of long-horizon agents. It tracks dependencies across tool calls and selects the edits that save the most tokens while keeping predicted task failure risk below a threshold.",
-          "Trained a risk model on paired rollouts with and without memory compression. On unseen datasets, agents maintained task pass rates while reducing total token usage by ~30%."
+          "Trained a risk model on agent rollouts across multiple compression strategies to predict the failure risk of each candidate edit.",
+          "On unseen datasets, agents maintained task pass rates while reducing total token usage by ~30%."
         ]
       },
       {
@@ -268,8 +258,8 @@ const workExperience = [
           }
         ],
         "points": [
-          "Framed implicit bias in LLMs as a compositional prediction problem. Tested whether gender associations measured for occupations and hobbies in isolation predict which pronoun a model favors when the two cues conflict in the same sentence.",
-          "Developed Midpoint-to-Contrast (M2C), a low-rank model that predicts shifts toward “he” or “she” from the average hidden state of two matched prompts. On unseen job–hobby conflicts across six LLMs, it achieved 67–90% accuracy versus 21–56% for adding the cues’ individual effects."
+          "Framed implicit bias in LLMs as a compositional prediction problem. Tested whether gender associations measured separately for two factors predict which pronoun a model favors when the factors conflict in the same sentence.",
+          "Developed Midpoint-to-Contrast (M2C), a low-rank model that uses the average hidden state of two matched prompts to predict shifts in pronoun preference. Across six LLMs, M2C achieved 67–90% accuracy on unseen pairs of conflicting factors, compared with 21–56% for a baseline that sums the two factors’ individual effects."
         ]
       },
       {
@@ -286,11 +276,11 @@ const workExperience = [
         ]
       },
       {
-        "title": "SegJointGene for Cell Segmentation",
+        "title": "SegJointGene",
         "aside": "Bioinformatics 2026",
         "lines": [
           {
-            "text": "Recursive Training + Scientific Discovery"
+            "text": "Recursive Cell Segmentation + Spatial Gene Prioritization"
           }
         ],
         "points": [
@@ -301,7 +291,7 @@ const workExperience = [
     ]
   },
   {
-    "title": "Shanghai Jiao Tong University · John Hopcroft Center",
+    "title": "Shanghai Jiao Tong University",
     "aside": "Research Intern",
     "items": [
       {
@@ -342,6 +332,9 @@ const awards = [
     "html": "Top Reviewer, NeurIPS 2026"
   },
   {
+    "html": "Silver Reviewer, ICML 2026"
+  },
+  {
     "html": "Computer Sciences Scholarship, University of Wisconsin–Madison 2024"
   },
   {
@@ -353,8 +346,8 @@ const awards = [
 ];
 const service = [
   {
-    "title": "Program Committee",
-    "muted": "NeurIPS, ICML, CVPR and ECCV (2026)."
+    "title": "Conference Reviewer",
+    "muted": "AAAI, ICLR, NeurIPS, ICML and ARR."
   },
   {
     "title": "Journal Reviewer",

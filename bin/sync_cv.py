@@ -311,12 +311,6 @@ def resume_fields(reader):
     experience = resume_experience(data["EXPERIENCE"] + data["EXPERIENCE (CONT’D)"])
     return dict(
         education=education, publicationGroups=groups, publications=papers,
-        openSource=[
-            dict(html='<strong><a href="https://github.com/OpenSAE">OpenSAE</a></strong> · Founder &amp; Maintainer'),
-            dict(html='<strong><a href="https://github.com/OpenSAE/SAEBase">SAEBase</a></strong> · LLM evaluation framework and '
-                      '<a href="https://huggingface.co/datasets/OpenSAE/SAEBase-Evaluation">evaluation dataset</a>'),
-            dict(html='<strong><a href="https://github.com/OpenSAE/EverResearch">EverResearch</a></strong> · Owner'),
-        ],
         workExperience=experience, skills=skills, awards=awards_from(data["HONORS AND AWARDS"]),
         service=[entry for entry in services if entry not in teaching], teaching=teaching,
     )
@@ -331,15 +325,15 @@ def main():
         fields.update(resume_fields(reader))
     else:
         data = sections(reader)
-        paper_links, project_links = annotated_links(reader)
+        paper_links, _ = annotated_links(reader)
         research, papers = publications_from(data["RESEARCH"], paper_links)
         fields.update(
             education=positions(data["EDUCATION"]), publicationGroups=research, publications=papers,
-            openSource=labeled_entries(data["OPEN SOURCE"], project_links),
             skills=labeled_entries(data["SKILLS"]), workExperience=positions(data["EXPERIENCE"]),
             awards=awards_from(data["AWARDS"]), service=labeled_entries(data["PROFESSIONAL SERVICE"], list_items=True),
             teaching=labeled_entries(data["TEACHING EXPERIENCE"], list_items=True),
         )
+    fields["publications"].sort(key=lambda paper: paper["badge"] != "submitted")
     out = ROOT / "assets/landing/js/cv-data.js"
     out.write_text("// Generated from CV.pdf by bin/sync_cv.py.\n" + "".join(
         f"const {key} = {json.dumps(value, indent=2, ensure_ascii=False)};\n"
