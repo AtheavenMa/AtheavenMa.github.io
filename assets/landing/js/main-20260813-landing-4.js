@@ -42,12 +42,12 @@ function renderCvEntry(item, level, collapsible) {
       ? `<span class="cv-work-stat">` +
         `<a class="cv-github-link" href="${item.github.url}" target="_blank" rel="noopener noreferrer" aria-label="GitHub — ${item.title}">` +
         `<span aria-hidden="true">${icons.github}</span>GitHub</a>` +
-        `<a class="cv-stat-count" href="${item.github.url}/stargazers" target="_blank" rel="noopener noreferrer" aria-label="${item.github.stars} GitHub stars — ${item.title}">` +
-        `<span aria-hidden="true">${icons.star}</span>${item.github.stars}</a></span>`
+        `<span class="cv-stat-count"><span role="img" aria-label="GitHub stars">${icons.star}</span>${item.github.stars}</span></span>`
       : "";
     const dataset = item.dataset
-      ? `<a class="cv-dataset-link cv-work-stat" href="${item.dataset.url}" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face — ${item.dataset.downloads} downloads">` +
-        `Hugging Face <span class="cv-stat-count"><span aria-hidden="true">${icons.download}</span>${item.dataset.downloads}</span></a>`
+      ? `<span class="cv-work-stat">` +
+        `<a class="cv-dataset-link" href="${item.dataset.url}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🤗</span>Hugging Face</a>` +
+        `<span class="cv-stat-count"><span role="img" aria-label="Downloads">${icons.download}</span>${item.dataset.downloads}</span></span>`
       : "";
     const label = github || dataset || item.aside
       ? `<span class="cv-aside cv-work-meta">${github}${dataset}${item.aside ? `<span>${item.aside}</span>` : ""}</span>`
