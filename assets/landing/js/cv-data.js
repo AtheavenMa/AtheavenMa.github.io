@@ -184,7 +184,7 @@ const workExperience = [
     "items": [
       {
         "title": "SAEBase for LLM Evaluation",
-        "aside": "GitHub 104 Hugging Face 1,000+ downloads",
+        "aside": "Hugging Face 1,000+ downloads",
         "lines": [
           {
             "text": "Research Infrastructure"
@@ -193,7 +193,11 @@ const workExperience = [
         "points": [
           "Built SAEBase, a framework for evaluating LLM behavior. Integrated feature interpretation, ablation and model steering so researchers can test which features drive a model’s predictions.",
           "Published a comprehensive evaluation dataset on Hugging Face with 8.6M feature observations from Llama 3.1 8B, Qwen3, Qwen3.5 9B, DeepSeek-R1-Distill-Llama-8B, Gemma 2, Gemma 3 and GPT-2. The dataset supports comparisons of feature rankings across 12 benchmarks, including MMLU-Pro, GSM8K, HumanEval, TruthfulQA and HarmBench."
-        ]
+        ],
+        "github": {
+          "url": "https://github.com/OpenSAE/SAEBase",
+          "label": "GitHub 104"
+        }
       },
       {
         "title": "Predicting How LLM Features Interact",
@@ -217,7 +221,7 @@ const workExperience = [
     "items": [
       {
         "title": "Evaluating Research Agents",
-        "aside": "GitHub 305",
+        "aside": "",
         "lines": [
           {
             "text": "RSI + Human-AI Collaboration"
@@ -227,7 +231,11 @@ const workExperience = [
           "Framed Recursive Self-Improvement as a step-by-step process to diagnose the main bottlenecks in agent performance and designed a framework for evaluating research agents across 100+ papers with open-source code.",
           "Standardized each paper’s experimental setup and assessed how well agents review the literature, manage knowledge, propose novel methods, design experiments, optimize code for speed and collaborate with human researchers.",
           "Built workflows to accelerate LLM post-training with TRL, including SFT, DPO and GRPO. Agents automatically tuned training configurations to each machine’s hardware, achieving a ~10× speedup over default settings."
-        ]
+        ],
+        "github": {
+          "url": "https://github.com/OpenSAE/EverResearch",
+          "label": "GitHub 305"
+        }
       }
     ]
   },

@@ -19,6 +19,10 @@ VENUE = re.compile(r"^(.+?)\s+((?:19|20)\d{2})(?:\s+(.*))?$")
 VENUE_DATE = re.compile(r"^(?:19|20)\d{2}(?:\s+.*)?$")
 ROLE = re.compile(r"^(.*?)(?:,\s*UW–Madison)?:\s*(.+)$")
 AWARD_END = re.compile(r"\b(?:19|20)\d{2}$")
+EXPERIENCE_REPOSITORIES = {
+    "SAEBase for LLM Evaluation": "https://github.com/OpenSAE/SAEBase",
+    "Evaluating Research Agents": "https://github.com/OpenSAE/EverResearch",
+}
 SUPPLEMENTAL_PAPERS = {
     "Spatial Phenotyping Linking Single Cell Genomics to Disease Pathology through Joint Deep Representation Learning":
         "https://www.researchgate.net/publication/410657317_Spatial_phenotyping_linking_single_cell_genomics_to_disease_pathology_through_joint_deep_representation_learning_phenoSPA_phenotypic_SPatial_Association_of_single_cells_Data",
@@ -271,8 +275,14 @@ def resume_experience(lines):
         elif "|" in fields[0] and line == line.lstrip():
             name, topic = map(str.strip, fields[0].split("|", 1))
             aside = normalize(fields[1]) if len(fields) == 2 else ""
+            repository = EXPERIENCE_REPOSITORIES.get(name)
+            github_stat = re.match(r"^GitHub\s+[\d,]+\b", aside) if repository else None
+            if github_stat:
+                aside = aside[github_stat.end():].lstrip()
             pending = dict(title=html.escape(name), aside=html.escape(aside),
                            lines=[dict(text=html.escape(topic))], points=[])
+            if github_stat:
+                pending["github"] = dict(url=repository, label=github_stat.group())
             experience[-1]["items"].append(pending)
         else:
             require(pending is not None, f"Unexpected experience line: {line.strip()}")

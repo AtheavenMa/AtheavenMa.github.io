@@ -36,7 +36,13 @@ function renderCvEntry(item, level, collapsible) {
     ? `<div class="cv-children">${item.items.map((child) => renderCvEntry(child, level + 1, collapsible)).join("")}</div>`
     : "";
   if (collapsible && level > 1 && points) {
-    const label = item.aside ? `<span class="cv-aside">${item.aside}</span>` : "";
+    const github = item.github
+      ? `<a class="cv-github-link" href="${item.github.url}" target="_blank" rel="noopener noreferrer" aria-label="${item.github.label} — ${item.title}">` +
+        `<span aria-hidden="true">${icons.github}</span>${item.github.label}</a>`
+      : "";
+    const label = github || item.aside
+      ? `<span class="cv-aside cv-work-meta">${github}${item.aside ? `<span>${item.aside}</span>` : ""}</span>`
+      : "";
     return (
       `<details class="cv-entry cv-work-project">` +
       `<summary class="cv-work-summary"><span class="cv-entry-top">` +
