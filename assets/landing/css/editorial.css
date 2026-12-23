@@ -370,6 +370,25 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 #work .cv-work-summary .cv-entry-top { flex: 1; }
 #work .cv-work-summary:hover .cv-title { color: var(--accent); }
 #work .cv-work-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+#work .cv-work-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+#work .cv-github-link {
+  align-items: center;
+  color: var(--accent);
+  display: inline-flex;
+  gap: 5px;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+#work .cv-github-link svg {
+  display: block;
+  height: 15px;
+  width: 15px;
+}
 #work .cv-line, #education .cv-line {
   font-size: .93rem;
   line-height: 1.55;
