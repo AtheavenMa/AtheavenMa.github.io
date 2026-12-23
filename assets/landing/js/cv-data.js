@@ -1,5 +1,5 @@
 // Generated from CV.pdf by bin/sync_cv.py.
-const cvUrl = "/CV.pdf?v=f05304135bb6";
+const cvUrl = "/CV.pdf?v=56b4cc3bc93d";
 const education = [
   {
     "title": "University of Wisconsin–Madison",

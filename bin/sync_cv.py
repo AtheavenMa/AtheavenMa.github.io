@@ -274,6 +274,7 @@ def resume_experience(lines):
         if len(fields) == 2 and "|" not in fields[0] and len(line) - len(line.lstrip()) > 3:
             pending = None
             name, role = fields
+            role = role.partition(" | ")[0]
             experience.append(dict(title=html.escape(name), aside=html.escape(role), items=[]))
         elif "|" in fields[0] and line == line.lstrip():
             name, topic = map(str.strip, fields[0].split("|", 1))
