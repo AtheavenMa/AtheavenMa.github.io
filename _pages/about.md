@@ -107,14 +107,14 @@ search_exclude: true
       </div>
     </section>
 
-    <section class="section section-alt" id="education">
+    <section class="section" id="education">
       <div class="container">
         <h2 class="section-title reveal">Education</h2>
         <div class="cv-module" id="educationList"></div>
       </div>
     </section>
 
-    <section class="section section-alt" id="papers">
+    <section class="section" id="papers">
       <div class="container">
         <h2 class="section-title reveal">Papers</h2>
         <div class="pub-filters reveal" id="pubFilters">
@@ -148,7 +148,7 @@ search_exclude: true
       </div>
     </section>
 
-    <section class="section section-alt" id="service">
+    <section class="section" id="service">
       <div class="container two-col">
         <div>
           <h2 class="section-title reveal">Professional Service</h2>
@@ -168,7 +168,7 @@ search_exclude: true
       </div>
     </section>
 
-    <section class="section section-alt" id="life">
+    <section class="section" id="life">
       <div class="container">
         <div class="after-hours reveal">
           <div class="after-hours-copy">

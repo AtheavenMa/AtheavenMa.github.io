@@ -5,7 +5,7 @@
  */
 :root {
   --bg: #fdfdfc;
-  --bg-alt: #f7f8f9;
+  --bg-alt: #f1f3f6;
   --text: #1c2230;
   --text-soft: #4b5565;
   --muted: #667085;
@@ -19,7 +19,7 @@
 }
 [data-theme="dark"] {
   --bg: #0f1420;
-  --bg-alt: #141b2a;
+  --bg-alt: #171f30;
   --text: #e8ecf4;
   --text-soft: #bfc8d8;
   --muted: #a4afc2;
@@ -51,11 +51,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   padding: 7px 7px;
 }
 
-/* The first screen is a compact academic introduction. */
-.hero {
+/* Alternate the homepage bands in document order. */
+#top { --section-padding: clamp(24px, 3vw, 36px); }
+#top > section {
   background: var(--bg);
-  padding: 122px 0 0;
+  padding-block: var(--section-padding);
 }
+#top > section:nth-of-type(even) { background: var(--bg-alt); }
+/* The introduction also clears the fixed navigation. */
+#top > .hero { padding-block-start: calc(84px + var(--section-padding)); }
 .hero-inner {
   grid-template-columns: minmax(0,1.43fr) minmax(240px,.77fr);
   align-items: center;
@@ -128,11 +132,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   text-align: left;
 }
 
-/* Reading rhythm, typographic hierarchy and generous section spacing. */
-.section { padding: 60px 0; }
-/* One fluid transition from the introduction to Research; no stacked section padding. */
-#research { padding-block-start: clamp(1.5rem, 2.8vw, 3rem); }
-.section-alt { background: var(--bg-alt); }
+/* Section heading and introduction typography. */
 .section-title {
   font-family: var(--font-serif);
   font-size: clamp(1.8rem,3.3vw,2.25rem);
@@ -331,18 +331,23 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 /* Education and experience read like an elegant CV. */
-#work .cv-module, #education .cv-module {
+#education .cv-module {
   border-top: 1px solid var(--editorial-rule);
   gap: 0;
 }
 #work .cv-entry, #education .cv-entry {
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--editorial-rule);
   border-radius: 0;
   box-shadow: none;
+}
+#education .cv-entry {
+  border-bottom: 1px solid var(--editorial-rule);
   padding: 17px 0;
 }
+#work .cv-module { gap: 18px; }
+#work .cv-entry { padding: 0; }
+#work .cv-children { gap: 10px; margin-top: 10px; }
 #work .cv-title, #education .cv-title {
   font-size: 1.04rem;
   font-weight: 650;
@@ -465,7 +470,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-radius: 8px;
   padding: 23px;
 }
-#contact { padding-top: 70px; padding-bottom: 78px; }
+#contact .contact-socials { padding-bottom: 0; }
 #contact .btn-primary, #contact .btn-primary:hover { box-shadow: none; }
 .footer { color: var(--muted); }
 
@@ -476,18 +481,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 @media (max-width: 860px) {
   .nav-links { max-height: calc(100vh - 85px); overflow-y: auto; }
-  .hero { padding: 105px 0 0; }
   .hero-inner { grid-template-columns: minmax(0,1fr); gap: 32px; }
   .hero-photo { justify-self: start; order: 0; width: min(270px,75vw); }
-  .section { padding: 47px 0; }
   #service .two-col { gap: 32px; }
 }
 @media (max-width: 620px) {
-  .hero { padding-top: 104px; }
   .hero-name { font-size: clamp(2.8rem,12vw,3.5rem); }
   .hero-lede { font-size: 1.18rem; }
   .hero-bio { font-size: .95rem; }
-  .section { padding: 40px 0; }
   .section-title { font-size: 1.9rem; }
   #research .cv-module > .cv-entry { padding: 24px 0; }
   #research .cv-module > .cv-entry > .cv-fold-toggle { gap: 12px; }
