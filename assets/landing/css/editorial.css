@@ -348,6 +348,28 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-weight: 650;
   line-height: 1.45;
 }
+#work .cv-work-summary {
+  align-items: start;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  list-style: none;
+}
+#work .cv-work-summary::-webkit-details-marker { display: none; }
+#work .cv-work-summary::before {
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  content: "";
+  flex: none;
+  height: 7px;
+  margin-top: 8px;
+  transform: rotate(-45deg);
+  width: 7px;
+}
+#work .cv-work-project[open] > .cv-work-summary::before { transform: rotate(45deg); }
+#work .cv-work-summary .cv-entry-top { flex: 1; }
+#work .cv-work-summary:hover .cv-title { color: var(--accent); }
+#work .cv-work-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #work .cv-line, #education .cv-line {
   font-size: .93rem;
   line-height: 1.55;
