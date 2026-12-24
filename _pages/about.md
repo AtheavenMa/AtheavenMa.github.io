@@ -80,16 +80,16 @@ search_exclude: true
           <h1 class="hero-name">Haotian Ma</h1>
           <p class="hero-lede reveal"><strong><em>Connecting Human and Artificial Intelligence.</em></strong></p>
           <p class="hero-bio reveal">
-            Hi, I’m Haotian, a Ph.D. candidate in <a href="https://www.cs.wisc.edu/" target="_blank" rel="noopener">Computer Science</a> at the <a href="https://www.wisc.edu/" target="_blank" rel="noopener">University of Wisconsin–Madison</a>, advised by Prof. <a href="https://daifengwanglab.org/" target="_blank" rel="noopener">Daifeng Wang</a>. I have also worked with Profs. <a href="https://pages.cs.wisc.edu/~aws/" target="_blank" rel="noopener">Aws Albarghouthi</a> and <a href="https://pages.cs.wisc.edu/~fredsala/" target="_blank" rel="noopener">Frederic Sala</a>, and previously with Prof. <a href="http://qszhang.com/" target="_blank" rel="noopener">Quanshi Zhang</a> during a research internship at the <a href="https://jhc.sjtu.edu.cn/" target="_blank" rel="noopener">John Hopcroft Center</a>.
+            Hi, I’m Haotian, a Ph.D. candidate in <a href="https://www.cs.wisc.edu/" target="_blank" rel="noopener">Computer Sciences</a> at the <a href="https://www.wisc.edu/" target="_blank" rel="noopener">University of Wisconsin–Madison</a>, advised by Prof. <a href="https://daifengwanglab.org/" target="_blank" rel="noopener">Daifeng Wang</a>. I have also worked with Profs. <a href="https://pages.cs.wisc.edu/~aws/" target="_blank" rel="noopener">Aws Albarghouthi</a> and <a href="https://pages.cs.wisc.edu/~fredsala/" target="_blank" rel="noopener">Frederic Sala</a>, and previously with Prof. <a href="http://qszhang.com/" target="_blank" rel="noopener">Quanshi Zhang</a> at the <a href="https://jhc.sjtu.edu.cn/" target="_blank" rel="noopener">John Hopcroft Center</a>.
           </p>
           <p class="hero-bio reveal">
-            My research interests include <strong>explainable AI, recursive self-improvement, alignment, safety and evaluation, and long-horizon agents</strong>. I study how learned features interact to shape model behavior and how research agents use memory and tools to complete long-running tasks.
+            <strong>I study how AI systems behave and how they can become reliable collaborators in broad tasks.</strong> At the model level, I investigate how learned features interact to shape behavior, including bias and how models respond to interventions. At the agent level, I study how AI systems use memory and tools over long research tasks, where they fail, and whether they can improve the way they work.
           </p>
           <p class="hero-bio reveal">
-            I founded <a href="https://github.com/OpenSAE" target="_blank" rel="noopener noreferrer"><strong>OpenSAE</strong></a> to build open research infrastructure for a future where humans and AI agents conduct scientific research together. My long-term goal is to make AI a powerful scientific collaborator, expanding what researchers can understand, investigate, and discover.
+            I founded <a href="https://github.com/OpenSAE" target="_blank" rel="noopener noreferrer"><strong>OpenSAE</strong></a> and built <a href="https://github.com/OpenSAE/SAEBase" target="_blank" rel="noopener noreferrer">SAEBase</a> to help researchers test how internal features affect model behavior. Through <a href="https://github.com/OpenSAE/EverResearch" target="_blank" rel="noopener noreferrer"><strong>EverResearch</strong></a>, I develop benchmarks for evaluating and improving research agents across real scientific workflows. My long-term goal is to make AI a reliable scientific collaborator that expands the questions researchers can ask and the experiments they can carry out.
           </p>
           <p class="hero-bio reveal">
-            I am seeking <strong>Research Scientist and postdoctoral opportunities</strong> in frontier AI research.
+            I’m seeking <strong>Research Scientist and postdoctoral opportunities</strong> focused on model interpretability, AI evaluation, and research agents.
           </p>
           <div class="hero-socials reveal" id="heroSocials"></div>
         </div>
