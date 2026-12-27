@@ -1,5 +1,6 @@
 """Generate academic homepage data from CV.pdf before building the site."""
 
+import argparse
 import hashlib
 import html
 import json
@@ -214,11 +215,11 @@ def resume_papers(reader, selected, submissions):
 
     def visit(text, cm, tm, *_):
         label = text.strip()
-        if label in {"UBLICATIONS", "XPERIENCE"}:
+        if label in {"UBLICATIONS", "KILLS", "XPERIENCE"}:
             boundaries[label] = tm[4] * cm[1] + tm[5] * cm[3] + cm[5]
 
     page.extract_text(visitor_text=visit)
-    lower, upper = boundaries["XPERIENCE"], boundaries["UBLICATIONS"]
+    lower, upper = boundaries.get("KILLS", boundaries["XPERIENCE"]), boundaries["UBLICATIONS"]
     annotations = []
     for reference in page.get("/Annots", []):
         item = reference.get_object()
@@ -227,7 +228,7 @@ def resume_papers(reader, selected, submissions):
         if lower < bottom < upper and urlsplit(url).scheme == "https":
             annotations.append((-bottom, left, url))
     urls = iter(url for _, _, url in sorted(annotations))
-    sentence_end = re.compile(r"(?:, ((?:19|20)\d{2})|Under Review)\.((?: \[(?:PDF|Code)\])*)\s*(?:\n|$)")
+    sentence_end = re.compile(r"(?:, ((?:19|20)\d{2})|Under Review)\.((?: \[(?:PDF|Code|LessWrong)\])*)\s*(?:\n|$)")
     groups = [
         dict(title="Selected Publications", category="selected-publications"),
         dict(title="Peer Review Submissions", category="peer-review-submissions"),
@@ -255,7 +256,7 @@ def resume_papers(reader, selected, submissions):
             paper = dict(title=html.escape(title), authors=html.escape(authors), year=year,
                          venueFull=html.escape(venue_full), badge=badge.lower(),
                          venueBadge=html.escape(venue_badge), category=group["category"])
-            for label in re.findall(r"\[(PDF|Code)\]", match[2]):
+            for label in re.findall(r"\[(PDF|Code|LessWrong)\]", match[2]):
                 url = next(urls, None)
                 require(url, f"Missing {label} link for {title}")
                 paper[label.lower()] = html.escape(url, quote=True)
@@ -308,6 +309,13 @@ def resume_experience(lines):
     return experience
 
 
+def resume_layout(layout):
+    parts = re.split(r"(?m)^(EDUCATION|SELECTED PUBLICATIONS|EXPERIENCE(?: \(CONT’D\))?|"
+                     r"(?:TECHNICAL )?SKILLS|HONORS AND AWARDS|ACADEMIC SERVICE)[ \t]*$", layout)
+    return {key: [line for line in body.splitlines() if line.strip()]
+            for key, body in zip(parts[1::2], parts[2::2], strict=True)}
+
+
 def resume_fields(reader):
     plain = "\n".join(page.extract_text() for page in reader.pages)
     layout = "\n".join(page.extract_text(extraction_mode="layout") for page in reader.pages)
@@ -315,10 +323,7 @@ def resume_fields(reader):
     selected, submitted = re.split(r"(?m)^PEER REVIEW +SUBMISSIONS\s*\n", left, maxsplit=1)
     submitted = submitted.split("\n* Equal contribution", 1)[0]
     groups, papers = resume_papers(reader, selected, submitted)
-    parts = re.split(r"(?m)^(EDUCATION|SELECTED PUBLICATIONS|EXPERIENCE(?: \(CONT’D\))?|"
-                     r"TECHNICAL SKILLS|HONORS AND AWARDS|ACADEMIC SERVICE)[ \t]*$", layout)
-    data = dict(zip(parts[1::2], (body.splitlines() for body in parts[2::2]), strict=True))
-    data = {key: [line for line in body if line.strip()] for key, body in data.items()}
+    data = resume_layout(layout)
     education = []
     for school, degree in zip(data["EDUCATION"][::2], data["EDUCATION"][1::2], strict=True):
         name, date = column(school)
@@ -327,8 +332,11 @@ def resume_fields(reader):
         education.append(dict(title=html.escape(name), aside=html.escape(date),
                               lines=[dict(text=html.escape(text)) for text in (location, program)],
                               points=[html.escape(advisor)]))
-    skills = [dict(html=f"<strong>{html.escape(name)}:</strong> {html.escape(body)}")
-              for name, body in map(column, data["TECHNICAL SKILLS"])]
+    if "TECHNICAL SKILLS" in data:
+        skills = [dict(html=f"<strong>{html.escape(name)}:</strong> {html.escape(body)}")
+                  for name, body in map(column, data["TECHNICAL SKILLS"])]
+    else:
+        skills = labeled_entries(data["SKILLS"])
     services = labeled_entries(data["ACADEMIC SERVICE"], list_items=True)
     teaching = [entry for entry in services if entry["title"].startswith("Teaching Assistant")]
     experience = resume_experience(data["EXPERIENCE"] + data["EXPERIENCE (CONT’D)"])
@@ -340,10 +348,27 @@ def resume_fields(reader):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--experience-only", action="store_true",
+                        help="Update the CV link and Experience while retaining other published sections")
+    args = parser.parse_args()
     pdf = ROOT / "CV.pdf"
     reader = PdfReader(pdf)
     version = hashlib.sha256(pdf.read_bytes()).hexdigest()[:12]
     fields = dict(cvUrl=f"/CV.pdf?v={version}")
+    out = ROOT / "assets/landing/js/cv-data.js"
+    if args.experience_only:
+        layout = resume_layout("\n".join(page.extract_text(extraction_mode="layout") for page in reader.pages))
+        fields["workExperience"] = resume_experience(layout["EXPERIENCE"] + layout.get("EXPERIENCE (CONT’D)", []))
+        content = out.read_text(encoding="utf-8")
+        for key, value in fields.items():
+            replacement = f"const {key} = {json.dumps(value, indent=2, ensure_ascii=False)};"
+            pattern = rf"^const {key} = .*?(?=^const |\Z)"
+            content, count = re.subn(pattern, lambda _: replacement + "\n", content, flags=re.M | re.S)
+            require(count == 1, f"Expected one existing homepage field: {key}")
+        out.write_text(content, encoding="utf-8")
+        print(f"Updated {len(fields['workExperience'])} experience entries and the CV link ({version})")
+        return
     if "SELECTED PUBLICATIONS" in reader.pages[0].extract_text(extraction_mode="layout"):
         fields.update(resume_fields(reader))
     else:
@@ -357,7 +382,6 @@ def main():
             teaching=labeled_entries(data["TEACHING EXPERIENCE"], list_items=True),
         )
     fields["publications"].sort(key=lambda paper: paper["badge"] != "submitted")
-    out = ROOT / "assets/landing/js/cv-data.js"
     out.write_text("// Generated from CV.pdf by bin/sync_cv.py.\n" + "".join(
         f"const {key} = {json.dumps(value, indent=2, ensure_ascii=False)};\n"
         for key, value in fields.items()

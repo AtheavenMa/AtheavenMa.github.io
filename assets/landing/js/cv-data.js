@@ -1,5 +1,5 @@
 // Generated from CV.pdf by bin/sync_cv.py.
-const cvUrl = "/CV.pdf?v=56b4cc3bc93d";
+const cvUrl = "/CV.pdf?v=a4e53cba91f3";
 const education = [
   {
     "title": "University of Wisconsin–Madison",
@@ -187,12 +187,12 @@ const workExperience = [
         "topic": "Research Infrastructure",
         "aside": "",
         "points": [
-          "Built SAEBase, a framework for evaluating LLM behavior. Integrated feature interpretation, ablation and model steering so researchers can test which features drive a model’s predictions.",
-          "Published a comprehensive evaluation dataset on Hugging Face with 8.6M feature observations from Llama 3.1 8B, Qwen3, Qwen3.5 9B, DeepSeek-R1-Distill-Llama-8B, Gemma 2, Gemma 3 and GPT-2. The dataset supports comparisons of feature rankings across 12 benchmarks, including MMLU-Pro, GSM8K, HumanEval, TruthfulQA and HarmBench."
+          "Built SAEBase as a general framework to assess various aspects of LLM behaviour. It includes facilities to interpret individual features, ablate them, and steer the model, all to allow investigation of the importance of different features to the model output.",
+          "Released an associated dataset on Hugging Face containing 8.6M individual feature values for Llama 3.1 8B, Qwen3, Qwen3.5 9B, DeepSeek-R1-Distill-Llama-8B, Gemma 2, Gemma 3 and GPT-2. This allows comparison of most-important-features lists for each of 12 tasks, namely MMLU-Pro, GSM8K, HumanEval, TruthfulQA, HarmBench and 7 others."
         ],
         "github": {
           "url": "https://github.com/OpenSAE/SAEBase",
-          "stars": "104"
+          "stars": "100"
         },
         "dataset": {
           "url": "https://huggingface.co/datasets/OpenSAE/SAEBase-Evaluation",
@@ -200,13 +200,14 @@ const workExperience = [
         }
       },
       {
-        "title": "Predicting How LLM Features Interact",
+        "title": "Measuring How LLM Features Interact",
         "topic": "Mechanistic Interpretability + Model Steering",
         "aside": "ICLR 2027",
         "points": [
           "Introduced SAE Additivity Residuals (SAR), the first framework to quantify how features interact to shape LLM behavior and to bound the ranking error caused by ignoring higher-order interactions.",
-          "Showed that pairwise interactions explained most of the variation beyond individual feature effects, suggesting that key relationships between features can be identified without testing higher-order interactions.",
-          "Ranked unseen combinations of steering vectors with a pairwise model using 1/64 of the full budget. On MMLU-Pro, SAR reduced weighted ranking error by 58% relative to an additive baseline."
+          "Showed that pairwise interactions explained most of the variation beyond individual feature effects, suggesting that important relationships between features can be identified without testing higher-order interactions.",
+          "Used a pairwise interaction model to rank all unseen steering vector combinations, at about 1% of the cost of evaluating all combinations.",
+          "For MMLU-Pro, this gave a 58% reduction in weighted ranking error over a main-effects only model."
         ]
       }
     ],
@@ -221,13 +222,13 @@ const workExperience = [
         "topic": "RSI + Human-AI Collaboration",
         "aside": "",
         "points": [
-          "Framed Recursive Self-Improvement as a step-by-step process to diagnose the main bottlenecks in agent performance and designed a framework for evaluating research agents across 100+ papers with open-source code.",
-          "Standardized each paper’s experimental setup and assessed how well agents review the literature, manage knowledge, propose novel methods, design experiments, optimize code for speed and collaborate with human researchers.",
-          "Built workflows to accelerate LLM post-training with TRL, including SFT, DPO and GRPO. Agents automatically tuned training configurations to each machine’s hardware, achieving a ~10× speedup over default settings."
+          "Framed Recursive Self-Improvement as a sequence of steps to identify key bottlenecks on current agents, and developed a standard environment to test agents in over 100 open-source papers.",
+          "Assessed the agents&#x27; ability to survey and understand relevant literature, organize and retrieve information, propose approaches, design and run suitable experiments, write efficient code, and collaborate with human researchers.",
+          "Developed a number of procedures to speed up various stages of post-training of LLMs using TRL, namely SFT, DPO and GRPO. The agents selected appropriate parameters and other details to make best use of the particular hardware available, giving a ~10x speed-up than default settings."
         ],
         "github": {
           "url": "https://github.com/OpenSAE/EverResearch",
-          "stars": "305"
+          "stars": "350"
         }
       }
     ],
@@ -242,9 +243,8 @@ const workExperience = [
         "topic": "Long-Horizon Agents + Memory Compression",
         "aside": "Under Review",
         "points": [
-          "Developed a graph-based algorithm for compressing the working memory of long-horizon agents. It tracks dependencies across tool calls and selects the edits that save the most tokens while keeping predicted task failure risk below a threshold.",
-          "Trained a risk model on agent rollouts across multiple compression strategies to predict the failure risk of each candidate edit.",
-          "On unseen datasets, agents maintained task pass rates while reducing total token usage by ~30%."
+          "Developed an algorithm to compress the contents of an agent&#x27;s working memory over long sequences of actions and tool uses. This identifies sets of changes to make to the working memory, maximizing token savings subject to an acceptable level of predicted failure on the current task.",
+          "Trained a risk model to estimate this failure probability for individual changes, using data generated by running the agent under various compression operations. Agents achieved similar pass rates on unseen datasets, using ~20% fewer tokens overall."
         ]
       },
       {
@@ -252,8 +252,8 @@ const workExperience = [
         "topic": "Model Behavior + LLM Bias",
         "aside": "AAAI 2027",
         "points": [
-          "Framed implicit bias in LLMs as a compositional prediction problem. Tested whether gender associations measured separately for two factors predict which pronoun a model favors when the factors conflict in the same sentence.",
-          "Developed Midpoint-to-Contrast (M2C), a low-rank model that uses the average hidden state of two matched prompts to predict shifts in pronoun preference. Across six LLMs, M2C achieved 67–90% accuracy on unseen pairs of conflicting factors, compared with 21–56% for a baseline that sums the two factors’ individual effects."
+          "Framed implicit bias in language models as a problem of composing predictions from two features. For each of them, we quantified the degree to which it was associated with one gender or the other. We then tested if these values were sufficient to predict which pronoun the LM would assign, if the two factors suggested different genders.",
+          "Introduced Midpoint-to-Contrast (M2C), which takes as input the mean of the hidden states corresponding to two minimally differing sentences, and predicts the change in pronoun probabilities. On held-out feature pairs with opposing cues, M2C obtains 67-90% accuracy for 6 different LMs, versus 21-56% for simply adding the effects of each feature."
         ]
       },
       {
@@ -270,7 +270,8 @@ const workExperience = [
         "topic": "Recursive Cell Segmentation + Spatial Gene Prioritization",
         "aside": "Bioinformatics 2026",
         "points": [
-          "Developed SegJointGene, an entropy-guided framework that jointly segments cells and prioritizes genes to form a spatial distribution map. Refined cell boundaries iteratively using the genes most informative for each cell type and achieved higher molecular assignment accuracy than other methods.",
+          "Developed SegJointGene, an entropy-guided framework that jointly segments cells and prioritizes genes to form a spatial map.",
+          "Refined cell boundaries iteratively using the genes most informative for each cell type and achieved higher molecular assignment accuracy than other methods.",
           "Identified genes involved in neuronal development and synaptic signaling in mouse brain tissue. In human tonsil tissue, the same framework recovered immune cell lineage markers, including CD3 for T cells and CD20 for B cells."
         ]
       }
@@ -284,9 +285,9 @@ const workExperience = [
       {
         "title": "Measuring Information Discarding",
         "topic": "Representation Learning + Information Bottleneck Theory",
-        "aside": "ICML 2022",
+        "aside": "ICML 2022 Spotlight",
         "points": [
-          "Developed two entropy-based metrics to compare pixel-level information loss across layers and architectures. They distinguish the information a layer uses from what can be reconstructed from its features.",
+          "Developed two entropy-based metrics, Computational Information Discarding (CID) and Reconstruction Uncertainty (RU), to fairly compare pixel-level information loss across layers and architectures.",
           "Defined a concentration score to measure how much more information neural networks preserve about objects than about the background. Derived its relationship to feature extraction efficiency using information bottleneck theory and showed that higher scores correlated with higher classification accuracy."
         ]
       }
